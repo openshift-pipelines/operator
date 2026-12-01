@@ -7,7 +7,7 @@ metadata:
     categories: Developer Tools, Integration & Delivery
     certified: 'false'
     console.openshift.io/plugins: '["pipelines-console-plugin"]'
-    containerImage: quay.io/openshift-pipeline/pipelines-rhel9-operator@sha256:f35a0f1477fcc54a4a3ca035a71b9ca0f73a147fed8e8fd933741ff72358575d
+    containerImage: quay.io/openshift-pipeline/pipelines-rhel9-operator@sha256:1018dfd409371126530cdc6cd10954a84eccafa33f197ef4a192a443a5d14f94
     description: Red Hat OpenShift Pipelines is a cloud-native CI/CD solution for building pipelines using Tekton concepts which run natively on OpenShift and Kubernetes.
     features.operators.openshift.io/cnf: 'false'
     features.operators.openshift.io/cni: 'false'
@@ -19,7 +19,7 @@ metadata:
     features.operators.openshift.io/token-auth-aws: 'false'
     features.operators.openshift.io/token-auth-azure: 'false'
     features.operators.openshift.io/token-auth-gcp: 'false'
-    olm.skipRange: '>=1.20.0 <5.0.5-930'
+    olm.skipRange: '>=1.20.0 <5.0.5-931'
     operators.openshift.io/infrastructure-features: '["disconnected","proxy-aware"]'
     operators.operatorframework.io/builder: operator-sdk-v1.37.0
     operators.operatorframework.io/internal-objects: '["tektoninstallersets.operator.tekton.dev", "tektonconfigs.operator.tekton.dev","tektonpipelines.operator.tekton.dev","tektontriggers.operator.tekton.dev","tektonaddons.operator.tekton.dev", "tektonresults.operator.tekton.dev", "tektonchains.operator.tekton.dev", "openshiftpipelinesascodes.operator.tekton.dev", "manualapprovalgates.operator.tekton.dev","tektonpruners.operator.tekton.dev","tektonkueues.operator.tekton.dev","tektonschedulers.operator.tekton.dev","tektonmulticlusterproxyaaes.operator.tekton.dev","syncerservices.operator.tekton.dev","tektondashboards.operator.tekton.dev","shipwrightbuilds.operator.tekton.dev","sharedresources.operator.tekton.dev"]'
@@ -32,7 +32,7 @@ metadata:
     operatorframework.io/arch.arm64: supported
     operatorframework.io/arch.ppc64le: supported
     operatorframework.io/arch.s390x: supported
-  name: openshift-pipelines-operator-rh.v5.0.5-930
+  name: openshift-pipelines-operator-rh.v5.0.5-931
   namespace: placeholder
 spec:
   apiservicedefinitions: {}
@@ -1414,13 +1414,13 @@ spec:
                       - name: OPERATOR_NAME
                         value: redhat-openshift-pipelines-operator
                       - name: IMAGE_PIPELINES_PROXY
-                        value: quay.io/openshift-pipeline/pipelines-operator-proxy-rhel9@sha256:d7f6789ec6eab10ae6f65126f53f3f854967ca5a745e6d71c7f0c01f6c3c6415
+                        value: quay.io/openshift-pipeline/pipelines-operator-proxy-rhel9@sha256:49c9a72c2e03ff5610076f7b46f2b70b2ffb305b6cf4aaef36236c3298678314
                       - name: IMAGE_JOB_PRUNER_TKN
-                        value: quay.io/openshift-pipeline/pipelines-cli-tkn-rhel9@sha256:92c06d6b93c01a659b3f913d2b720e6d619e79bfb30745000b61c984076443c5
+                        value: quay.io/openshift-pipeline/pipelines-cli-tkn-rhel9@sha256:3776f32412f5d5fd97506880193f0d6f06c860eded2d207f488dcb768901a3ba
                       - name: METRICS_DOMAIN
                         value: tekton.dev/operator
                       - name: VERSION
-                        value: 5.0.5-930
+                        value: 5.0.5-931
                       - name: PIPELINES_OPERATOR_CHANNEL
                         value: pipelines-5.0
                       - name: AUTOINSTALL_COMPONENTS
@@ -1454,15 +1454,15 @@ spec:
                       - name: IMAGE_ADDONS_OC
                         value: image-registry.openshift-image-registry.svc:5000/openshift/cli:latest
                       - name: IMAGE_PIPELINES_TEKTON_PIPELINES_CONTROLLER
-                        value: quay.io/openshift-pipeline/pipelines-controller-rhel9@sha256:453136c108552de3531e153a366efc12312fae0ac3638aa75e0feb0c796aa2ee
+                        value: quay.io/openshift-pipeline/pipelines-controller-rhel9@sha256:fc79676f5774a1017f46f8a3b5f571f8773b1557add785959e2f8af6e20b6aac
                       - name: IMAGE_PIPELINES_WEBHOOK
-                        value: quay.io/openshift-pipeline/pipelines-webhook-rhel9@sha256:07656d940604eafb4290ad08338fb1d42601dd057e08ff58df71e0eec347355e
+                        value: quay.io/openshift-pipeline/pipelines-webhook-rhel9@sha256:5b11d631e00b954c68b5a66786a6f30ed19b25d723b77cfc8876a5e49feea543
                       - name: IMAGE_PIPELINES_CONTROLLER
-                        value: quay.io/openshift-pipeline/pipelines-resolvers-rhel9@sha256:5f3b857c3d551c463a7ffb06c8bc42c8efc12ae76197d3650a9615a802679e0a
+                        value: quay.io/openshift-pipeline/pipelines-resolvers-rhel9@sha256:2b5f736264cfec1c315250c42a6c43d71f1c16f51d88830b6ce199cd39f16651
                       - name: IMAGE_PIPELINES_TEKTON_EVENTS_CONTROLLER
-                        value: quay.io/openshift-pipeline/pipelines-events-rhel9@sha256:749c3bbafeeec10637ad7d24f6fe12e853a181651adb1546fe64489c9a5d05f3
+                        value: quay.io/openshift-pipeline/pipelines-events-rhel9@sha256:63cd7e49f160cb0447451000eeeb3610c9aac427632435e5233efc767e90f31d
                       - name: IMAGE_PIPELINES_ARG__ENTRYPOINT_IMAGE
-                        value: quay.io/openshift-pipeline/pipelines-entrypoint-rhel9@sha256:501d5cf715aba6ba931575b2bad202b091459262ad1575a2a82750ba3362292c
+                        value: quay.io/openshift-pipeline/pipelines-entrypoint-rhel9@sha256:46c720df2c96b817771258929a7a4b5fb81cdd6ff82496dfffa638c5318eaf8a
                       - name: IMAGE_PIPELINES_ARG__GIT_IMAGE
                         value: quay.io/openshift-pipeline/pipelines-git-init-rhel9@sha256:fe655a00a6fe9f590272febd7008728dcba1f25d15462f02e51f33edfc748980
                       - name: IMAGE_ADDONS_PARAM_GITINITIMAGE
@@ -1476,29 +1476,29 @@ spec:
                       - name: IMAGE_ADDONS_PREPARE_AND_RUN
                         value: quay.io/openshift-pipeline/pipelines-git-init-rhel9@sha256:fe655a00a6fe9f590272febd7008728dcba1f25d15462f02e51f33edfc748980
                       - name: IMAGE_ADDONS_CACHE_UPLOAD
-                        value: quay.io/openshift-pipeline/pipelines-cache-rhel9@sha256:86f4f755f54e0f37283b99f173dc8ccd49a2393d9c15cc841e07abf204dc7d40
+                        value: quay.io/openshift-pipeline/pipelines-cache-rhel9@sha256:b401c1d0fd30f3287c8d6ba03543d761ce769ce7e45efd3e11300cf2c8c94b0a
                       - name: IMAGE_ADDONS_CACHE_FETCH
-                        value: quay.io/openshift-pipeline/pipelines-cache-rhel9@sha256:86f4f755f54e0f37283b99f173dc8ccd49a2393d9c15cc841e07abf204dc7d40
+                        value: quay.io/openshift-pipeline/pipelines-cache-rhel9@sha256:b401c1d0fd30f3287c8d6ba03543d761ce769ce7e45efd3e11300cf2c8c94b0a
                       - name: IMAGE_PIPELINES_ARG__WORKINGDIRINIT_IMAGE
-                        value: quay.io/openshift-pipeline/pipelines-workingdirinit-rhel9@sha256:4fd8010fe9188475512a909857908dad5b454bcf39708f434f407e87a9944278
+                        value: quay.io/openshift-pipeline/pipelines-workingdirinit-rhel9@sha256:d61e36db8556c0c1a8e740a07f5965f088c128feccda0f8dc71df0b7790ee48d
                       - name: IMAGE_PIPELINES_ARG__SIDECARLOGRESULTS_IMAGE
-                        value: quay.io/openshift-pipeline/pipelines-sidecarlogresults-rhel9@sha256:dd13d033e3086ad7e6baa765fda8902815df3f0b5cb241b57d324cdcc8c29edd
+                        value: quay.io/openshift-pipeline/pipelines-sidecarlogresults-rhel9@sha256:448b470dc6bae3c172552affb0558f1f95fea0cc679f20ec5416a7e25f69cb6d
                       - name: IMAGE_PIPELINES_ARG__NOP_IMAGE
-                        value: quay.io/openshift-pipeline/pipelines-nop-rhel9@sha256:1fbbe1a7ce915de4dd52a2798626f2aca7267b101022da8061b8494ebfd5f78a
+                        value: quay.io/openshift-pipeline/pipelines-nop-rhel9@sha256:d042f4394ae0e1b777287f43f8980c1fc65b6f867f6baecc91e0f22ffa3123c6
                       - name: IMAGE_PIPELINES_ARG__SHELL_IMAGE
-                        value: quay.io/openshift-pipeline/pipelines-entrypoint-rhel9@sha256:501d5cf715aba6ba931575b2bad202b091459262ad1575a2a82750ba3362292c
+                        value: quay.io/openshift-pipeline/pipelines-entrypoint-rhel9@sha256:46c720df2c96b817771258929a7a4b5fb81cdd6ff82496dfffa638c5318eaf8a
                       - name: IMAGE_TRIGGERS_TEKTON_TRIGGERS_CONTROLLER
-                        value: quay.io/openshift-pipeline/pipelines-triggers-controller-rhel9@sha256:bdcae8000e2ea8ea288a85d9cdbbbf6edc2549f1f1766050e781ae27fb3a6fcf
+                        value: quay.io/openshift-pipeline/pipelines-triggers-controller-rhel9@sha256:18baa685c1189eeaf8005e260cb75e22d055d682631d1baa5fe5f456aa9f0a26
                       - name: IMAGE_TRIGGERS_WEBHOOK
-                        value: quay.io/openshift-pipeline/pipelines-triggers-webhook-rhel9@sha256:1fcd7f76be7e761ab7f9d87a1907df33d5f6fee952d27bbe25996e76790f96dc
+                        value: quay.io/openshift-pipeline/pipelines-triggers-webhook-rhel9@sha256:0613aa0b4b663a1907eef6422967157d3f451d55ef22d6288ae0806e49a6063b
                       - name: IMAGE_TRIGGERS_TEKTON_TRIGGERS_CORE_INTERCEPTORS
-                        value: quay.io/openshift-pipeline/pipelines-triggers-core-interceptors-rhel9@sha256:3633f960ef4eff09acd982e8d53fbfbf8b6cd9743ce2c4c1c42859ea3e5546be
+                        value: quay.io/openshift-pipeline/pipelines-triggers-core-interceptors-rhel9@sha256:e926ba2b19fbe932c97da73bef47a8f3232978c8674cb69bb2a27fecbf17ba03
                       - name: IMAGE_TRIGGERS_ARG__EL_IMAGE
-                        value: quay.io/openshift-pipeline/pipelines-triggers-eventlistenersink-rhel9@sha256:51c0c41236e08c27a2c73ee635289808b6bfeb8cfd6bbcf88c007d23cca546d4
+                        value: quay.io/openshift-pipeline/pipelines-triggers-eventlistenersink-rhel9@sha256:7e31fb864dc69443b782d09b25cec4fb8738f3ca149469f581206b4f30cbc8f7
                       - name: IMAGE_ADDONS_KN
                         value: registry.redhat.io/openshift-serverless-1/kn-client-kn-rhel9@sha256:45b6a649ec611395194f56ccdef8ddf8e9d11a0a8149129e20426f66b0137f10
                       - name: IMAGE_ADDONS_OPC
-                        value: quay.io/openshift-pipeline/pipelines-opc-rhel9@sha256:d24cf19300b889c79f2ab507ba4c6713708b57ed0e8678b438c01c4b810dff5b
+                        value: quay.io/openshift-pipeline/pipelines-opc-rhel9@sha256:d7b2bb4792d31e0d65b96f532488e2dd79a445967edbacbb0d33d0f0e7b29597
                       - name: IMAGE_ADDONS_SKOPEO_RESULTS
                         value: registry.redhat.io/rhel9/skopeo@sha256:b73ec96d3dfde4146ee0ea890b3554b78d0a5da18d8d5fe842fd702524f5a2ec
                       - name: IMAGE_ADDONS_BUILD
@@ -1514,49 +1514,49 @@ spec:
                       - name: IMAGE_ADDONS_PREPARE
                         value: registry.redhat.io/ubi9/ubi-minimal@sha256:08d4c70f1baf6537a0728656cf7942d561e74a35916509d205b6519861266352
                       - name: IMAGE_ADDONS_PARAM_TKN_IMAGE
-                        value: quay.io/openshift-pipeline/pipelines-cli-tkn-rhel9@sha256:92c06d6b93c01a659b3f913d2b720e6d619e79bfb30745000b61c984076443c5
+                        value: quay.io/openshift-pipeline/pipelines-cli-tkn-rhel9@sha256:3776f32412f5d5fd97506880193f0d6f06c860eded2d207f488dcb768901a3ba
                       - name: IMAGE_ADDONS_TKN
-                        value: quay.io/openshift-pipeline/pipelines-cli-tkn-rhel9@sha256:92c06d6b93c01a659b3f913d2b720e6d619e79bfb30745000b61c984076443c5
+                        value: quay.io/openshift-pipeline/pipelines-cli-tkn-rhel9@sha256:3776f32412f5d5fd97506880193f0d6f06c860eded2d207f488dcb768901a3ba
                       - name: IMAGE_ADDONS_TKN_CLI_SERVE
-                        value: quay.io/openshift-pipeline/pipelines-serve-tkn-cli-rhel9@sha256:b2a5572cda73b79ba5839b18b9cd88bc0725366a092794f61e7e188305b792b6
+                        value: quay.io/openshift-pipeline/pipelines-serve-tkn-cli-rhel9@sha256:52523397a7fd69316311b9491fcda244d3f86c1ece753295d624054642b33253
                       - name: IMAGE_ADDONS_TKN_CLI_SERVE_INIT_CONFIG
-                        value: quay.io/openshift-pipeline/pipelines-serve-tkn-cli-rhel9@sha256:b2a5572cda73b79ba5839b18b9cd88bc0725366a092794f61e7e188305b792b6
+                        value: quay.io/openshift-pipeline/pipelines-serve-tkn-cli-rhel9@sha256:52523397a7fd69316311b9491fcda244d3f86c1ece753295d624054642b33253
                       - name: IMAGE_CHAINS_TEKTON_CHAINS_CONTROLLER
-                        value: quay.io/openshift-pipeline/pipelines-chains-controller-rhel9@sha256:89e97548b258ba75c5493c25637b192adc22108bd8a9c7ad7714181674c0812e
+                        value: quay.io/openshift-pipeline/pipelines-chains-controller-rhel9@sha256:3d2c232474a8ed53d115abcc6d45833154112bc47b440f78da84688b72f2d5b6
                       - name: IMAGE_RESULTS_POSTGRES
                         value: registry.redhat.io/rhel9/postgresql-15@sha256:80f39e290ee715a77495d71df2d9984f9bb508ac0b2cbe570a03760a8d843a92
                       - name: IMAGE_MAG_TEKTON_TASKGROUP_CONTROLLER
-                        value: quay.io/openshift-pipeline/pipelines-manual-approval-gate-controller-rhel9@sha256:0403ce484c9a5d7c63a4769612e76958fa15784445cd3a68509037c4b2b1880d
+                        value: quay.io/openshift-pipeline/pipelines-manual-approval-gate-controller-rhel9@sha256:2df6ab5a34f69381b525dcd811e32f7a85afb26879f2eb41415ee41b433bc86a
                       - name: IMAGE_MAG_MANUAL_APPROVAL
-                        value: quay.io/openshift-pipeline/pipelines-manual-approval-gate-webhook-rhel9@sha256:ecb54ff76587187b21d2e7a46c34e78410de3f8d521ffe1fb66d25847c102813
+                        value: quay.io/openshift-pipeline/pipelines-manual-approval-gate-webhook-rhel9@sha256:e19c2b7f4073d13b59a49b88980fb8051579e882b1f604dac944c8383e0bd2a7
                       - name: IMAGE_PRUNER_CONTROLLER
-                        value: quay.io/openshift-pipeline/pipelines-pruner-controller-rhel9@sha256:78ff582587f5983e365d99bb7e95d2bee33652bde39712e7df03b458e255ec5d
+                        value: quay.io/openshift-pipeline/pipelines-pruner-controller-rhel9@sha256:19db8fa1aab3f658d7fcda89abecac3f72f09d46ca8c1322a9c34cc1fe6a831f
                       - name: IMAGE_KUEUE_MANAGER
-                        value: quay.io/openshift-pipeline/pipelines-kueue-rhel9@sha256:4b7fc70539f180b29500d6182944fdcfa8a6b84dc2c622bec9b0c656f2874f4f
+                        value: quay.io/openshift-pipeline/pipelines-kueue-rhel9@sha256:d8b49adf1c5a01889ab563fc7f95b7f25256bcc46b75b5576d7e98e24d9a8029
                       - name: IMAGE_KUEUE_WEBHOOK
-                        value: quay.io/openshift-pipeline/pipelines-kueue-rhel9@sha256:4b7fc70539f180b29500d6182944fdcfa8a6b84dc2c622bec9b0c656f2874f4f
+                        value: quay.io/openshift-pipeline/pipelines-kueue-rhel9@sha256:d8b49adf1c5a01889ab563fc7f95b7f25256bcc46b75b5576d7e98e24d9a8029
                       - name: IMAGE_MULTICLUSTERPROXYAAE_PROXY_AAE
-                        value: quay.io/openshift-pipeline/pipelines-multicluster-proxy-aae-rhel9@sha256:ebb747d18e2a0ff83627f2c2bd978ecf83bf78924eebf4afdf6222b8c5d3eab0
+                        value: quay.io/openshift-pipeline/pipelines-multicluster-proxy-aae-rhel9@sha256:741ac4e1f98b0427f35b5106e8d052cd8f6ea65b34730dcaaf1bd74972740e63
                       - name: IMAGE_MULTIKUEUE_PLUGIN_CONTROLLER
                         value: registry.redhat.io/openshift-pipelines/pipelines-multikueue-controller-rhel9@
                       - name: IMAGE_SYNCER_SERVICE_WORKLOAD_CONTROLLER
                         value: quay.io/openshift-pipeline/pipelines-syncer-service-rhel9@sha256:49b842cc6f9e280f245310d15f2681be15fd3aa651b554ee26db2c17ca7c9f6d
                       - name: IMAGE_PRUNER_WEBHOOK
-                        value: quay.io/openshift-pipeline/pipelines-pruner-webhook-rhel9@sha256:0df891a17dafe043a094e2a5dc74285ae2ce01a17cca8cb92c294346554477a7
+                        value: quay.io/openshift-pipeline/pipelines-pruner-webhook-rhel9@sha256:39d5489143a77f0964119a0872161d0adf09dcb843d1855f127487192d2918c1
                       - name: IMAGE_PAC_PAC_CONTROLLER
-                        value: quay.io/openshift-pipeline/pipelines-pipelines-as-code-controller-rhel9@sha256:fd40cb8fe31deecc3654fb7b8e4b1127e25ccb13e16c8e658d2809445be3db75
+                        value: quay.io/openshift-pipeline/pipelines-pipelines-as-code-controller-rhel9@sha256:b0e848dc392002ae1bc6016dd89241667add2dfc9bcd9de20db69a2b6ccd7f47
                       - name: IMAGE_PAC_PAC_WEBHOOK
-                        value: quay.io/openshift-pipeline/pipelines-pipelines-as-code-webhook-rhel9@sha256:666fcc42b25750c6554569a5dd41ee1799edf2b8f6735a4925283e6858c2bb87
+                        value: quay.io/openshift-pipeline/pipelines-pipelines-as-code-webhook-rhel9@sha256:d94194b1ca97b9734fb658e50a80a061b37d868b283e1e79877d970a19eaf423
                       - name: IMAGE_PAC_PAC_WATCHER
-                        value: quay.io/openshift-pipeline/pipelines-pipelines-as-code-watcher-rhel9@sha256:ba6ea3546578138bdad1a84c79315f8c3a0427be3acca2ad7ee05798d51470ad
+                        value: quay.io/openshift-pipeline/pipelines-pipelines-as-code-watcher-rhel9@sha256:539ac3dd2bba6fc9a89d5c97fd19698afea0c0c4f6a3bf1e8c30de9aeb9e0a24
                       - name: IMAGE_PAC_PAC_CLI
-                        value: quay.io/openshift-pipeline/pipelines-pipelines-as-code-cli-rhel9@sha256:7f4b0cd46a39f86a27307af9efd80ae4fa745d5b12da4565d858d4a308c19637
+                        value: quay.io/openshift-pipeline/pipelines-pipelines-as-code-cli-rhel9@sha256:275a7461c4a88b1548cb09ac24b421ed47c8fa03edd7b1b18b430dac5ee2acaa
                       - name: IMAGE_RESULTS_WATCHER
-                        value: quay.io/openshift-pipeline/pipelines-results-watcher-rhel9@sha256:d7123faa5893267480f59b68b1c250737d949383154f22486dc17b7f5c9d7adb
+                        value: quay.io/openshift-pipeline/pipelines-results-watcher-rhel9@sha256:4be1e0c8c8507eef73354f10985459883293b009d7a9ccd11cf692cccd3f10c6
                       - name: IMAGE_RESULTS_API
-                        value: quay.io/openshift-pipeline/pipelines-results-api-rhel9@sha256:054c46979dc71833e006110d7c0e8fbd141e3a7529197e627083ab2209f19730
+                        value: quay.io/openshift-pipeline/pipelines-results-api-rhel9@sha256:4eb04bc2ee74c8d56d8c1e56b68624b852fd1af8dc2e7e30ef87d022a7f5464b
                       - name: IMAGE_RESULTS_RETENTION_POLICY_AGENT
-                        value: quay.io/openshift-pipeline/pipelines-results-retention-policy-agent-rhel9@sha256:35f6c95764ae5795dd1205b75bf4d8f0747b31284cc475ec9cfde90e9e0cde5e
+                        value: quay.io/openshift-pipeline/pipelines-results-retention-policy-agent-rhel9@sha256:7f954597020fe1c922ef5831079c75a269d7a9e1395a3adaa5e7d4d001e7498d
                       - name: IMAGE_ADDONS_MAVEN_GOALS
                         value: registry.redhat.io/ubi9/openjdk-17@sha256:7c71bf6a9eebdff3738453ec2833b542393e5be226b0af7a94eb7277d890b103
                       - name: IMAGE_PIPELINES_CONSOLE_PLUGIN
@@ -1579,7 +1579,7 @@ spec:
                         value: registry.redhat.io/openshift-builds/openshift-builds-shared-resource-rhel10@
                       - name: IMAGE_SHARED_RESOURCE_SHARED_RESOURCE_CSI_DRIVER_WEBHOOK
                         value: registry.redhat.io/openshift-builds/openshift-builds-shared-resource-webhook-rhel10@
-                    image: quay.io/openshift-pipeline/pipelines-rhel9-operator@sha256:f35a0f1477fcc54a4a3ca035a71b9ca0f73a147fed8e8fd933741ff72358575d
+                    image: quay.io/openshift-pipeline/pipelines-rhel9-operator@sha256:1018dfd409371126530cdc6cd10954a84eccafa33f197ef4a192a443a5d14f94
                     imagePullPolicy: IfNotPresent
                     name: openshift-pipelines-operator-lifecycle
                     ports:
@@ -1617,12 +1617,12 @@ spec:
                       - name: PROFILING_PORT
                         value: '9009'
                       - name: VERSION
-                        value: 5.0.5-930
+                        value: 5.0.5-931
                       - name: METRICS_DOMAIN
                         value: tekton.dev/operator
                       - name: CONFIG_LEADERELECTION_NAME
                         value: tekton-operator-controller-config-leader-election
-                    image: quay.io/openshift-pipeline/pipelines-rhel9-operator@sha256:f35a0f1477fcc54a4a3ca035a71b9ca0f73a147fed8e8fd933741ff72358575d
+                    image: quay.io/openshift-pipeline/pipelines-rhel9-operator@sha256:1018dfd409371126530cdc6cd10954a84eccafa33f197ef4a192a443a5d14f94
                     imagePullPolicy: IfNotPresent
                     name: openshift-pipelines-operator-cluster-operations
                     resources: {}
@@ -1684,7 +1684,7 @@ spec:
                         value: tekton.dev/operator
                       - name: PLATFORM
                         value: openshift
-                    image: quay.io/openshift-pipeline/pipelines-operator-webhook-rhel9@sha256:cc6bf082178633bc61b477fe016318bebd25f2879ce2f3288da70db3aac3ca88
+                    image: quay.io/openshift-pipeline/pipelines-operator-webhook-rhel9@sha256:2a20c287d17fee9eff574ab4ce8e2695119a9e7936403b071b3957966a80c414
                     name: tekton-operator-webhook
                     ports:
                       - containerPort: 8443
@@ -1736,21 +1736,21 @@ spec:
   provider:
     name: Red Hat
   relatedImages:
-    - image: quay.io/openshift-pipeline/pipelines-rhel9-operator@sha256:f35a0f1477fcc54a4a3ca035a71b9ca0f73a147fed8e8fd933741ff72358575d
+    - image: quay.io/openshift-pipeline/pipelines-rhel9-operator@sha256:1018dfd409371126530cdc6cd10954a84eccafa33f197ef4a192a443a5d14f94
       name: OPENSHIFT_PIPELINES_OPERATOR_LIFECYCLE
-    - image: quay.io/openshift-pipeline/pipelines-rhel9-operator@sha256:f35a0f1477fcc54a4a3ca035a71b9ca0f73a147fed8e8fd933741ff72358575d
+    - image: quay.io/openshift-pipeline/pipelines-rhel9-operator@sha256:1018dfd409371126530cdc6cd10954a84eccafa33f197ef4a192a443a5d14f94
       name: OPENSHIFT_PIPELINES_OPERATOR_CLUSTER_OPERATIONS
-    - image: quay.io/openshift-pipeline/pipelines-operator-proxy-rhel9@sha256:d7f6789ec6eab10ae6f65126f53f3f854967ca5a745e6d71c7f0c01f6c3c6415
+    - image: quay.io/openshift-pipeline/pipelines-operator-proxy-rhel9@sha256:49c9a72c2e03ff5610076f7b46f2b70b2ffb305b6cf4aaef36236c3298678314
       name: IMAGE_PIPELINES_PROXY
-    - image: quay.io/openshift-pipeline/pipelines-controller-rhel9@sha256:453136c108552de3531e153a366efc12312fae0ac3638aa75e0feb0c796aa2ee
+    - image: quay.io/openshift-pipeline/pipelines-controller-rhel9@sha256:fc79676f5774a1017f46f8a3b5f571f8773b1557add785959e2f8af6e20b6aac
       name: IMAGE_PIPELINES_TEKTON_PIPELINES_CONTROLLER
-    - image: quay.io/openshift-pipeline/pipelines-webhook-rhel9@sha256:07656d940604eafb4290ad08338fb1d42601dd057e08ff58df71e0eec347355e
+    - image: quay.io/openshift-pipeline/pipelines-webhook-rhel9@sha256:5b11d631e00b954c68b5a66786a6f30ed19b25d723b77cfc8876a5e49feea543
       name: IMAGE_PIPELINES_WEBHOOK
-    - image: quay.io/openshift-pipeline/pipelines-resolvers-rhel9@sha256:5f3b857c3d551c463a7ffb06c8bc42c8efc12ae76197d3650a9615a802679e0a
+    - image: quay.io/openshift-pipeline/pipelines-resolvers-rhel9@sha256:2b5f736264cfec1c315250c42a6c43d71f1c16f51d88830b6ce199cd39f16651
       name: IMAGE_PIPELINES_CONTROLLER
-    - image: quay.io/openshift-pipeline/pipelines-events-rhel9@sha256:749c3bbafeeec10637ad7d24f6fe12e853a181651adb1546fe64489c9a5d05f3
+    - image: quay.io/openshift-pipeline/pipelines-events-rhel9@sha256:63cd7e49f160cb0447451000eeeb3610c9aac427632435e5233efc767e90f31d
       name: IMAGE_PIPELINES_TEKTON_EVENTS_CONTROLLER
-    - image: quay.io/openshift-pipeline/pipelines-entrypoint-rhel9@sha256:501d5cf715aba6ba931575b2bad202b091459262ad1575a2a82750ba3362292c
+    - image: quay.io/openshift-pipeline/pipelines-entrypoint-rhel9@sha256:46c720df2c96b817771258929a7a4b5fb81cdd6ff82496dfffa638c5318eaf8a
       name: IMAGE_PIPELINES_ARG__ENTRYPOINT_IMAGE
     - image: quay.io/openshift-pipeline/pipelines-git-init-rhel9@sha256:fe655a00a6fe9f590272febd7008728dcba1f25d15462f02e51f33edfc748980
       name: IMAGE_PIPELINES_ARG__GIT_IMAGE
@@ -1764,31 +1764,31 @@ spec:
       name: IMAGE_ADDONS_GIT_CLONE
     - image: quay.io/openshift-pipeline/pipelines-git-init-rhel9@sha256:fe655a00a6fe9f590272febd7008728dcba1f25d15462f02e51f33edfc748980
       name: IMAGE_ADDONS_PREPARE_AND_RUN
-    - image: quay.io/openshift-pipeline/pipelines-cache-rhel9@sha256:86f4f755f54e0f37283b99f173dc8ccd49a2393d9c15cc841e07abf204dc7d40
+    - image: quay.io/openshift-pipeline/pipelines-cache-rhel9@sha256:b401c1d0fd30f3287c8d6ba03543d761ce769ce7e45efd3e11300cf2c8c94b0a
       name: IMAGE_ADDONS_CACHE_UPLOAD
-    - image: quay.io/openshift-pipeline/pipelines-cache-rhel9@sha256:86f4f755f54e0f37283b99f173dc8ccd49a2393d9c15cc841e07abf204dc7d40
+    - image: quay.io/openshift-pipeline/pipelines-cache-rhel9@sha256:b401c1d0fd30f3287c8d6ba03543d761ce769ce7e45efd3e11300cf2c8c94b0a
       name: IMAGE_ADDONS_CACHE_FETCH
-    - image: quay.io/openshift-pipeline/pipelines-workingdirinit-rhel9@sha256:4fd8010fe9188475512a909857908dad5b454bcf39708f434f407e87a9944278
+    - image: quay.io/openshift-pipeline/pipelines-workingdirinit-rhel9@sha256:d61e36db8556c0c1a8e740a07f5965f088c128feccda0f8dc71df0b7790ee48d
       name: IMAGE_PIPELINES_ARG__WORKINGDIRINIT_IMAGE
-    - image: quay.io/openshift-pipeline/pipelines-sidecarlogresults-rhel9@sha256:dd13d033e3086ad7e6baa765fda8902815df3f0b5cb241b57d324cdcc8c29edd
+    - image: quay.io/openshift-pipeline/pipelines-sidecarlogresults-rhel9@sha256:448b470dc6bae3c172552affb0558f1f95fea0cc679f20ec5416a7e25f69cb6d
       name: IMAGE_PIPELINES_ARG__SIDECARLOGRESULTS_IMAGE
-    - image: quay.io/openshift-pipeline/pipelines-nop-rhel9@sha256:1fbbe1a7ce915de4dd52a2798626f2aca7267b101022da8061b8494ebfd5f78a
+    - image: quay.io/openshift-pipeline/pipelines-nop-rhel9@sha256:d042f4394ae0e1b777287f43f8980c1fc65b6f867f6baecc91e0f22ffa3123c6
       name: IMAGE_PIPELINES_ARG__NOP_IMAGE
-    - image: quay.io/openshift-pipeline/pipelines-entrypoint-rhel9@sha256:501d5cf715aba6ba931575b2bad202b091459262ad1575a2a82750ba3362292c
+    - image: quay.io/openshift-pipeline/pipelines-entrypoint-rhel9@sha256:46c720df2c96b817771258929a7a4b5fb81cdd6ff82496dfffa638c5318eaf8a
       name: IMAGE_PIPELINES_ARG__SHELL_IMAGE
-    - image: quay.io/openshift-pipeline/pipelines-triggers-controller-rhel9@sha256:bdcae8000e2ea8ea288a85d9cdbbbf6edc2549f1f1766050e781ae27fb3a6fcf
+    - image: quay.io/openshift-pipeline/pipelines-triggers-controller-rhel9@sha256:18baa685c1189eeaf8005e260cb75e22d055d682631d1baa5fe5f456aa9f0a26
       name: IMAGE_TRIGGERS_TEKTON_TRIGGERS_CONTROLLER
-    - image: quay.io/openshift-pipeline/pipelines-triggers-webhook-rhel9@sha256:1fcd7f76be7e761ab7f9d87a1907df33d5f6fee952d27bbe25996e76790f96dc
+    - image: quay.io/openshift-pipeline/pipelines-triggers-webhook-rhel9@sha256:0613aa0b4b663a1907eef6422967157d3f451d55ef22d6288ae0806e49a6063b
       name: IMAGE_TRIGGERS_WEBHOOK
-    - image: quay.io/openshift-pipeline/pipelines-triggers-core-interceptors-rhel9@sha256:3633f960ef4eff09acd982e8d53fbfbf8b6cd9743ce2c4c1c42859ea3e5546be
+    - image: quay.io/openshift-pipeline/pipelines-triggers-core-interceptors-rhel9@sha256:e926ba2b19fbe932c97da73bef47a8f3232978c8674cb69bb2a27fecbf17ba03
       name: IMAGE_TRIGGERS_TEKTON_TRIGGERS_CORE_INTERCEPTORS
-    - image: quay.io/openshift-pipeline/pipelines-triggers-eventlistenersink-rhel9@sha256:51c0c41236e08c27a2c73ee635289808b6bfeb8cfd6bbcf88c007d23cca546d4
+    - image: quay.io/openshift-pipeline/pipelines-triggers-eventlistenersink-rhel9@sha256:7e31fb864dc69443b782d09b25cec4fb8738f3ca149469f581206b4f30cbc8f7
       name: IMAGE_TRIGGERS_ARG__EL_IMAGE
     - image: registry.redhat.io/openshift-serverless-1/kn-client-kn-rhel9@sha256:45b6a649ec611395194f56ccdef8ddf8e9d11a0a8149129e20426f66b0137f10
       name: IMAGE_ADDONS_PARAM_KN_IMAGE
     - image: registry.redhat.io/openshift-serverless-1/kn-client-kn-rhel9@sha256:45b6a649ec611395194f56ccdef8ddf8e9d11a0a8149129e20426f66b0137f10
       name: IMAGE_ADDONS_KN
-    - image: quay.io/openshift-pipeline/pipelines-opc-rhel9@sha256:d24cf19300b889c79f2ab507ba4c6713708b57ed0e8678b438c01c4b810dff5b
+    - image: quay.io/openshift-pipeline/pipelines-opc-rhel9@sha256:d7b2bb4792d31e0d65b96f532488e2dd79a445967edbacbb0d33d0f0e7b29597
       name: IMAGE_ADDONS_OPC
     - image: registry.redhat.io/rhel9/skopeo@sha256:b73ec96d3dfde4146ee0ea890b3554b78d0a5da18d8d5fe842fd702524f5a2ec
       name: IMAGE_ADDONS_SKOPEO_COPY
@@ -1814,53 +1814,53 @@ spec:
       name: IMAGE_ADDONS_MAVEN_GENERATE
     - image: registry.redhat.io/ubi9/ubi-minimal@sha256:08d4c70f1baf6537a0728656cf7942d561e74a35916509d205b6519861266352
       name: IMAGE_ADDONS_PREPARE
-    - image: quay.io/openshift-pipeline/pipelines-cli-tkn-rhel9@sha256:92c06d6b93c01a659b3f913d2b720e6d619e79bfb30745000b61c984076443c5
+    - image: quay.io/openshift-pipeline/pipelines-cli-tkn-rhel9@sha256:3776f32412f5d5fd97506880193f0d6f06c860eded2d207f488dcb768901a3ba
       name: IMAGE_JOB_PRUNER_TKN
-    - image: quay.io/openshift-pipeline/pipelines-cli-tkn-rhel9@sha256:92c06d6b93c01a659b3f913d2b720e6d619e79bfb30745000b61c984076443c5
+    - image: quay.io/openshift-pipeline/pipelines-cli-tkn-rhel9@sha256:3776f32412f5d5fd97506880193f0d6f06c860eded2d207f488dcb768901a3ba
       name: IMAGE_ADDONS_PARAM_TKN_IMAGE
-    - image: quay.io/openshift-pipeline/pipelines-cli-tkn-rhel9@sha256:92c06d6b93c01a659b3f913d2b720e6d619e79bfb30745000b61c984076443c5
+    - image: quay.io/openshift-pipeline/pipelines-cli-tkn-rhel9@sha256:3776f32412f5d5fd97506880193f0d6f06c860eded2d207f488dcb768901a3ba
       name: IMAGE_ADDONS_TKN
-    - image: quay.io/openshift-pipeline/pipelines-serve-tkn-cli-rhel9@sha256:b2a5572cda73b79ba5839b18b9cd88bc0725366a092794f61e7e188305b792b6
+    - image: quay.io/openshift-pipeline/pipelines-serve-tkn-cli-rhel9@sha256:52523397a7fd69316311b9491fcda244d3f86c1ece753295d624054642b33253
       name: IMAGE_ADDONS_TKN_CLI_SERVE
-    - image: quay.io/openshift-pipeline/pipelines-serve-tkn-cli-rhel9@sha256:b2a5572cda73b79ba5839b18b9cd88bc0725366a092794f61e7e188305b792b6
+    - image: quay.io/openshift-pipeline/pipelines-serve-tkn-cli-rhel9@sha256:52523397a7fd69316311b9491fcda244d3f86c1ece753295d624054642b33253
       name: IMAGE_ADDONS_TKN_CLI_SERVE_INIT_CONFIG
-    - image: quay.io/openshift-pipeline/pipelines-operator-webhook-rhel9@sha256:cc6bf082178633bc61b477fe016318bebd25f2879ce2f3288da70db3aac3ca88
+    - image: quay.io/openshift-pipeline/pipelines-operator-webhook-rhel9@sha256:2a20c287d17fee9eff574ab4ce8e2695119a9e7936403b071b3957966a80c414
       name: TEKTON_OPERATOR_WEBHOOK
-    - image: quay.io/openshift-pipeline/pipelines-chains-controller-rhel9@sha256:89e97548b258ba75c5493c25637b192adc22108bd8a9c7ad7714181674c0812e
+    - image: quay.io/openshift-pipeline/pipelines-chains-controller-rhel9@sha256:3d2c232474a8ed53d115abcc6d45833154112bc47b440f78da84688b72f2d5b6
       name: IMAGE_CHAINS_TEKTON_CHAINS_CONTROLLER
     - image: registry.redhat.io/rhel9/postgresql-15@sha256:80f39e290ee715a77495d71df2d9984f9bb508ac0b2cbe570a03760a8d843a92
       name: IMAGE_RESULTS_POSTGRES
-    - image: quay.io/openshift-pipeline/pipelines-manual-approval-gate-controller-rhel9@sha256:0403ce484c9a5d7c63a4769612e76958fa15784445cd3a68509037c4b2b1880d
+    - image: quay.io/openshift-pipeline/pipelines-manual-approval-gate-controller-rhel9@sha256:2df6ab5a34f69381b525dcd811e32f7a85afb26879f2eb41415ee41b433bc86a
       name: IMAGE_MAG_TEKTON_TASKGROUP_CONTROLLER
-    - image: quay.io/openshift-pipeline/pipelines-manual-approval-gate-webhook-rhel9@sha256:ecb54ff76587187b21d2e7a46c34e78410de3f8d521ffe1fb66d25847c102813
+    - image: quay.io/openshift-pipeline/pipelines-manual-approval-gate-webhook-rhel9@sha256:e19c2b7f4073d13b59a49b88980fb8051579e882b1f604dac944c8383e0bd2a7
       name: IMAGE_MAG_MANUAL_APPROVAL
-    - image: quay.io/openshift-pipeline/pipelines-pruner-controller-rhel9@sha256:78ff582587f5983e365d99bb7e95d2bee33652bde39712e7df03b458e255ec5d
+    - image: quay.io/openshift-pipeline/pipelines-pruner-controller-rhel9@sha256:19db8fa1aab3f658d7fcda89abecac3f72f09d46ca8c1322a9c34cc1fe6a831f
       name: IMAGE_PRUNER_CONTROLLER
-    - image: quay.io/openshift-pipeline/pipelines-kueue-rhel9@sha256:4b7fc70539f180b29500d6182944fdcfa8a6b84dc2c622bec9b0c656f2874f4f
+    - image: quay.io/openshift-pipeline/pipelines-kueue-rhel9@sha256:d8b49adf1c5a01889ab563fc7f95b7f25256bcc46b75b5576d7e98e24d9a8029
       name: IMAGE_KUEUE_MANAGER
-    - image: quay.io/openshift-pipeline/pipelines-kueue-rhel9@sha256:4b7fc70539f180b29500d6182944fdcfa8a6b84dc2c622bec9b0c656f2874f4f
+    - image: quay.io/openshift-pipeline/pipelines-kueue-rhel9@sha256:d8b49adf1c5a01889ab563fc7f95b7f25256bcc46b75b5576d7e98e24d9a8029
       name: IMAGE_KUEUE_WEBHOOK
-    - image: quay.io/openshift-pipeline/pipelines-multicluster-proxy-aae-rhel9@sha256:ebb747d18e2a0ff83627f2c2bd978ecf83bf78924eebf4afdf6222b8c5d3eab0
+    - image: quay.io/openshift-pipeline/pipelines-multicluster-proxy-aae-rhel9@sha256:741ac4e1f98b0427f35b5106e8d052cd8f6ea65b34730dcaaf1bd74972740e63
       name: IMAGE_MULTICLUSTERPROXYAAE_PROXY_AAE
     - image: registry.redhat.io/openshift-pipelines/pipelines-multikueue-controller-rhel9@
       name: IMAGE_MULTIKUEUE_PLUGIN_CONTROLLER
     - image: quay.io/openshift-pipeline/pipelines-syncer-service-rhel9@sha256:49b842cc6f9e280f245310d15f2681be15fd3aa651b554ee26db2c17ca7c9f6d
       name: IMAGE_SYNCER_SERVICE_WORKLOAD_CONTROLLER
-    - image: quay.io/openshift-pipeline/pipelines-pruner-webhook-rhel9@sha256:0df891a17dafe043a094e2a5dc74285ae2ce01a17cca8cb92c294346554477a7
+    - image: quay.io/openshift-pipeline/pipelines-pruner-webhook-rhel9@sha256:39d5489143a77f0964119a0872161d0adf09dcb843d1855f127487192d2918c1
       name: IMAGE_PRUNER_WEBHOOK
-    - image: quay.io/openshift-pipeline/pipelines-pipelines-as-code-controller-rhel9@sha256:fd40cb8fe31deecc3654fb7b8e4b1127e25ccb13e16c8e658d2809445be3db75
+    - image: quay.io/openshift-pipeline/pipelines-pipelines-as-code-controller-rhel9@sha256:b0e848dc392002ae1bc6016dd89241667add2dfc9bcd9de20db69a2b6ccd7f47
       name: IMAGE_PAC_PAC_CONTROLLER
-    - image: quay.io/openshift-pipeline/pipelines-pipelines-as-code-webhook-rhel9@sha256:666fcc42b25750c6554569a5dd41ee1799edf2b8f6735a4925283e6858c2bb87
+    - image: quay.io/openshift-pipeline/pipelines-pipelines-as-code-webhook-rhel9@sha256:d94194b1ca97b9734fb658e50a80a061b37d868b283e1e79877d970a19eaf423
       name: IMAGE_PAC_PAC_WEBHOOK
-    - image: quay.io/openshift-pipeline/pipelines-pipelines-as-code-watcher-rhel9@sha256:ba6ea3546578138bdad1a84c79315f8c3a0427be3acca2ad7ee05798d51470ad
+    - image: quay.io/openshift-pipeline/pipelines-pipelines-as-code-watcher-rhel9@sha256:539ac3dd2bba6fc9a89d5c97fd19698afea0c0c4f6a3bf1e8c30de9aeb9e0a24
       name: IMAGE_PAC_PAC_WATCHER
-    - image: quay.io/openshift-pipeline/pipelines-pipelines-as-code-cli-rhel9@sha256:7f4b0cd46a39f86a27307af9efd80ae4fa745d5b12da4565d858d4a308c19637
+    - image: quay.io/openshift-pipeline/pipelines-pipelines-as-code-cli-rhel9@sha256:275a7461c4a88b1548cb09ac24b421ed47c8fa03edd7b1b18b430dac5ee2acaa
       name: IMAGE_PAC_PAC_CLI
-    - image: quay.io/openshift-pipeline/pipelines-results-watcher-rhel9@sha256:d7123faa5893267480f59b68b1c250737d949383154f22486dc17b7f5c9d7adb
+    - image: quay.io/openshift-pipeline/pipelines-results-watcher-rhel9@sha256:4be1e0c8c8507eef73354f10985459883293b009d7a9ccd11cf692cccd3f10c6
       name: IMAGE_RESULTS_WATCHER
-    - image: quay.io/openshift-pipeline/pipelines-results-api-rhel9@sha256:054c46979dc71833e006110d7c0e8fbd141e3a7529197e627083ab2209f19730
+    - image: quay.io/openshift-pipeline/pipelines-results-api-rhel9@sha256:4eb04bc2ee74c8d56d8c1e56b68624b852fd1af8dc2e7e30ef87d022a7f5464b
       name: IMAGE_RESULTS_API
-    - image: quay.io/openshift-pipeline/pipelines-results-retention-policy-agent-rhel9@sha256:35f6c95764ae5795dd1205b75bf4d8f0747b31284cc475ec9cfde90e9e0cde5e
+    - image: quay.io/openshift-pipeline/pipelines-results-retention-policy-agent-rhel9@sha256:7f954597020fe1c922ef5831079c75a269d7a9e1395a3adaa5e7d4d001e7498d
       name: IMAGE_RESULTS_RETENTION_POLICY_AGENT
     - image: registry.redhat.io/ubi9/openjdk-17@sha256:7c71bf6a9eebdff3738453ec2833b542393e5be226b0af7a94eb7277d890b103
       name: IMAGE_ADDONS_PARAM_MAVEN_IMAGE
@@ -1886,5 +1886,5 @@ spec:
       name: IMAGE_SHARED_RESOURCE_SHARED_RESOURCE_CSI_DRIVER
     - image: registry.redhat.io/openshift-builds/openshift-builds-shared-resource-webhook-rhel10@
       name: IMAGE_SHARED_RESOURCE_SHARED_RESOURCE_CSI_DRIVER_WEBHOOK
-  replaces: openshift-pipelines-operator-rh.v5.0.5-929
-  version: 5.0.5-930
+  replaces: openshift-pipelines-operator-rh.v5.0.5-930
+  version: 5.0.5-931
