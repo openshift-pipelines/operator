@@ -591,8 +591,8 @@ metadata:
   labels:
     app.kubernetes.io/instance: default
     app.kubernetes.io/part-of: tekton-pipelines
-    pipeline.tekton.dev/release: "v1.18.0"
-    version: "v1.18.0"
+    pipeline.tekton.dev/release: "v1.19.0"
+    version: "v1.19.0"
 spec:
   group: tekton.dev
   preserveUnknownFields: false
@@ -1475,8 +1475,8 @@ metadata:
   labels:
     app.kubernetes.io/instance: default
     app.kubernetes.io/part-of: tekton-pipelines
-    pipeline.tekton.dev/release: "v1.18.0"
-    version: "v1.18.0"
+    pipeline.tekton.dev/release: "v1.19.0"
+    version: "v1.19.0"
 spec:
   group: tekton.dev
   preserveUnknownFields: false
@@ -2915,8 +2915,8 @@ metadata:
   labels:
     app.kubernetes.io/instance: default
     app.kubernetes.io/part-of: tekton-pipelines
-    pipeline.tekton.dev/release: "v1.18.0"
-    version: "v1.18.0"
+    pipeline.tekton.dev/release: "v1.19.0"
+    version: "v1.19.0"
 spec:
   group: tekton.dev
   preserveUnknownFields: false
@@ -8559,7 +8559,8 @@ spec:
                   format: int64
                 pipelineSpec:
                   description: |-
-                    PipelineSpec contains the exact spec used to instantiate the run.
+                    PipelineSpec contains the Pipeline spec used to instantiate the run, without documentation-only descriptions by default.
+                    Descriptions are retained when keep-status-spec-descriptions is true at snapshot creation.
                     See Pipeline.spec (API version: tekton.dev/v1)
                   x-kubernetes-preserve-unknown-fields: true
                 provenance:
@@ -9132,8 +9133,8 @@ metadata:
   labels:
     app.kubernetes.io/instance: default
     app.kubernetes.io/part-of: tekton-pipelines
-    pipeline.tekton.dev/release: "v1.18.0"
-    version: "v1.18.0"
+    pipeline.tekton.dev/release: "v1.19.0"
+    version: "v1.19.0"
 spec:
   group: tekton.dev
   preserveUnknownFields: false
@@ -10334,8 +10335,8 @@ metadata:
   labels:
     app.kubernetes.io/instance: default
     app.kubernetes.io/part-of: tekton-pipelines
-    pipeline.tekton.dev/release: "v1.18.0"
-    version: "v1.18.0"
+    pipeline.tekton.dev/release: "v1.19.0"
+    version: "v1.19.0"
 spec:
   group: tekton.dev
   preserveUnknownFields: false
@@ -17877,8 +17878,8 @@ metadata:
   labels:
     app.kubernetes.io/instance: default
     app.kubernetes.io/part-of: tekton-pipelines
-    pipeline.tekton.dev/release: "v1.18.0"
-    version: "v1.18.0"
+    pipeline.tekton.dev/release: "v1.19.0"
+    version: "v1.19.0"
 spec:
   group: tekton.dev
   preserveUnknownFields: false
@@ -22481,8 +22482,9 @@ spec:
                             type: string
                   x-kubernetes-list-type: atomic
                 taskSpec:
-                  description: TaskSpec contains the Spec from the dereferenced Task
-                    definition used to instantiate this TaskRun.
+                  description: |-
+                    TaskSpec contains the Task spec used to instantiate the run, without documentation-only descriptions by default.
+                    Descriptions are retained when keep-status-spec-descriptions is true at snapshot creation.
                   type: object
                   properties:
                     description:
@@ -25603,8 +25605,8 @@ metadata:
   labels:
     app.kubernetes.io/instance: default
     app.kubernetes.io/part-of: tekton-pipelines
-    pipeline.tekton.dev/release: "v1.18.0"
-    version: "v1.18.0"
+    pipeline.tekton.dev/release: "v1.19.0"
+    version: "v1.19.0"
 spec:
   group: tekton.dev
   versions:
@@ -25753,7 +25755,7 @@ metadata:
     app.kubernetes.io/component: webhook
     app.kubernetes.io/instance: default
     app.kubernetes.io/part-of: tekton-pipelines
-    pipeline.tekton.dev/release: "v1.18.0"
+    pipeline.tekton.dev/release: "v1.19.0"
 # The data is populated at install time.
 ---
 apiVersion: admissionregistration.k8s.io/v1
@@ -25764,7 +25766,7 @@ metadata:
     app.kubernetes.io/component: webhook
     app.kubernetes.io/instance: default
     app.kubernetes.io/part-of: tekton-pipelines
-    pipeline.tekton.dev/release: "v1.18.0"
+    pipeline.tekton.dev/release: "v1.19.0"
 webhooks:
   - admissionReviewVersions: ["v1"]
     clientConfig:
@@ -25783,7 +25785,7 @@ metadata:
     app.kubernetes.io/component: webhook
     app.kubernetes.io/instance: default
     app.kubernetes.io/part-of: tekton-pipelines
-    pipeline.tekton.dev/release: "v1.18.0"
+    pipeline.tekton.dev/release: "v1.19.0"
 webhooks:
   - admissionReviewVersions: ["v1"]
     clientConfig:
@@ -25802,7 +25804,7 @@ metadata:
     app.kubernetes.io/component: webhook
     app.kubernetes.io/instance: default
     app.kubernetes.io/part-of: tekton-pipelines
-    pipeline.tekton.dev/release: "v1.18.0"
+    pipeline.tekton.dev/release: "v1.19.0"
 webhooks:
   - admissionReviewVersions: ["v1"]
     clientConfig:
@@ -26329,7 +26331,7 @@ data:
   # this ConfigMap such that even if we don't have access to
   # other resources in the namespace we still can have access to
   # this ConfigMap.
-  version: "v1.18.0"
+  version: "v1.19.0"
 
 ---
 # Copyright 2020 Tekton Authors LLC
@@ -26592,8 +26594,10 @@ data:
     # Default if not specified: "none"
     metrics-protocol: prometheus
 
-    # Metrics endpoint (for grpc/http protocols)
-    # Default: empty (uses default OTLP endpoint)
+    # Metrics endpoint (required for grpc/http protocols)
+    # For http/protobuf, include the signal path, for example:
+    # http://otel-collector.observability.svc.cluster.local:4318/v1/metrics
+    # A URL without a path targets "/".
     metrics-endpoint: ""
 
     # Metrics export interval (e.g., "30s", "1m")
@@ -26612,8 +26616,10 @@ data:
     # Default: none
     tracing-protocol: none
 
-    # Tracing endpoint (for grpc/http protocols)
-    # Default: empty
+    # Tracing endpoint (required for grpc/http protocols)
+    # For http/protobuf, include the signal path, for example:
+    # http://otel-collector.observability.svc.cluster.local:4318/v1/traces
+    # A URL without a path targets "/".
     tracing-endpoint: ""
 
     # Tracing sampling rate (0.0 to 1.0)
@@ -26833,12 +26839,12 @@ metadata:
     app.kubernetes.io/name: controller
     app.kubernetes.io/component: controller
     app.kubernetes.io/instance: default
-    app.kubernetes.io/version: "v1.18.0"
+    app.kubernetes.io/version: "v1.19.0"
     app.kubernetes.io/part-of: tekton-pipelines
     # tekton.dev/release value replaced with inputs.params.versionTag in pipeline/tekton/publish.yaml
-    pipeline.tekton.dev/release: "v1.18.0"
+    pipeline.tekton.dev/release: "v1.19.0"
     # labels below are related to istio and should not be used for resource lookup
-    version: "v1.18.0"
+    version: "v1.19.0"
 spec:
   replicas: 1
   selector:
@@ -26853,13 +26859,13 @@ spec:
         app.kubernetes.io/name: controller
         app.kubernetes.io/component: controller
         app.kubernetes.io/instance: default
-        app.kubernetes.io/version: "v1.18.0"
+        app.kubernetes.io/version: "v1.19.0"
         app.kubernetes.io/part-of: tekton-pipelines
         # tekton.dev/release value replaced with inputs.params.versionTag in pipeline/tekton/publish.yaml
-        pipeline.tekton.dev/release: "v1.18.0"
+        pipeline.tekton.dev/release: "v1.19.0"
         # labels below are related to istio and should not be used for resource lookup
         app: tekton-pipelines-controller
-        version: "v1.18.0"
+        version: "v1.19.0"
     spec:
       affinity:
         nodeAffinity:
@@ -26884,14 +26890,14 @@ spec:
       serviceAccountName: tekton-pipelines-controller
       containers:
         - name: tekton-pipelines-controller
-          image: ghcr.io/tektoncd/pipeline/controller-10a3e32792f33651396d02b6855a6e36:v1.18.0@sha256:3d0910d54c4f96d714c4926d6c2713d818e2eade2be25f1300b472cdc1e23916
+          image: ghcr.io/tektoncd/pipeline/controller-10a3e32792f33651396d02b6855a6e36:v1.19.0@sha256:8cf2bd722c977489cc7456e0762dd904a1cd7c259b0bc9cd0d6c46240d8b5faa
           args: [
             # These images are built on-demand by `ko resolve` and are replaced
             # by image references by digest.
-            "-entrypoint-image", "ghcr.io/tektoncd/pipeline/entrypoint-bff0a22da108bc2f16c818c97641a296:v1.18.0@sha256:e9cccf854254cb01b5941eef86179f4027da7b0e69682f815875ca5de8cf99d8",
-            "-nop-image", "ghcr.io/tektoncd/pipeline/nop-8eac7c133edad5df719dc37b36b62482:v1.18.0@sha256:2c216f80d2f269cad2b66ab39822eaf036c3d4070a54fda962db66616ab0d57c",
-            "-sidecarlogresults-image", "ghcr.io/tektoncd/pipeline/sidecarlogresults-7501c6a20d741631510a448b48ab098f:v1.18.0@sha256:26c32e8ad1be9b39299fe3d8f5158b6a78da8221178b3e0c1ec098b9dde63e46",
-            "-workingdirinit-image", "ghcr.io/tektoncd/pipeline/workingdirinit-0c558922ec6a1b739e550e349f2d5fc1:v1.18.0@sha256:0045dc1270211fed99b69da620eafc083c7f2ec0a3f09446697fd47e5490db2f",
+            "-entrypoint-image", "ghcr.io/tektoncd/pipeline/entrypoint-bff0a22da108bc2f16c818c97641a296:v1.19.0@sha256:cd4b414746e5d80d076af092fae23ce2e98d2c21f3b57c80572c7f0494c53c50",
+            "-nop-image", "ghcr.io/tektoncd/pipeline/nop-8eac7c133edad5df719dc37b36b62482:v1.19.0@sha256:584cf0b7911628ea8a5e53e8fee5bc85d2d6df50e3cb6722b8b9ba0379afd5cb",
+            "-sidecarlogresults-image", "ghcr.io/tektoncd/pipeline/sidecarlogresults-7501c6a20d741631510a448b48ab098f:v1.19.0@sha256:0250ec73deaefb36190f118a79b66feaaaeeea43784b8291eb790410c8936367",
+            "-workingdirinit-image", "ghcr.io/tektoncd/pipeline/workingdirinit-0c558922ec6a1b739e550e349f2d5fc1:v1.19.0@sha256:e0d02f0847d5b9b184e2e855bb3d60043cc498b7939c6668f8b9be4856b95a2a",
             # The shell image must allow root in order to create directories and copy files to PVCs.
             # cgr.dev/chainguard/busybox as of April 14 2022
             # image shall not contains tag, so it will be supported on a runtime like cri-o
@@ -26982,13 +26988,13 @@ metadata:
     app.kubernetes.io/name: controller
     app.kubernetes.io/component: controller
     app.kubernetes.io/instance: default
-    app.kubernetes.io/version: "v1.18.0"
+    app.kubernetes.io/version: "v1.19.0"
     app.kubernetes.io/part-of: tekton-pipelines
     # tekton.dev/release value replaced with inputs.params.versionTag in pipeline/tekton/publish.yaml
-    pipeline.tekton.dev/release: "v1.18.0"
+    pipeline.tekton.dev/release: "v1.19.0"
     # labels below are related to istio and should not be used for resource lookup
     app: tekton-pipelines-controller
-    version: "v1.18.0"
+    version: "v1.19.0"
   name: tekton-pipelines-controller
   namespace: tekton-pipelines
 spec:
@@ -27032,12 +27038,12 @@ metadata:
     app.kubernetes.io/name: events
     app.kubernetes.io/component: events
     app.kubernetes.io/instance: default
-    app.kubernetes.io/version: "v1.18.0"
+    app.kubernetes.io/version: "v1.19.0"
     app.kubernetes.io/part-of: tekton-pipelines
     # tekton.dev/release value replaced with inputs.params.versionTag in pipeline/tekton/publish.yaml
-    pipeline.tekton.dev/release: "v1.18.0"
+    pipeline.tekton.dev/release: "v1.19.0"
     # labels below are related to istio and should not be used for resource lookup
-    version: "v1.18.0"
+    version: "v1.19.0"
 spec:
   replicas: 1
   selector:
@@ -27052,13 +27058,13 @@ spec:
         app.kubernetes.io/name: events
         app.kubernetes.io/component: events
         app.kubernetes.io/instance: default
-        app.kubernetes.io/version: "v1.18.0"
+        app.kubernetes.io/version: "v1.19.0"
         app.kubernetes.io/part-of: tekton-pipelines
         # tekton.dev/release value replaced with inputs.params.versionTag in pipeline/tekton/publish.yaml
-        pipeline.tekton.dev/release: "v1.18.0"
+        pipeline.tekton.dev/release: "v1.19.0"
         # labels below are related to istio and should not be used for resource lookup
         app: tekton-events-controller
-        version: "v1.18.0"
+        version: "v1.19.0"
     spec:
       affinity:
         nodeAffinity:
@@ -27072,7 +27078,7 @@ spec:
       serviceAccountName: tekton-events-controller
       containers:
         - name: tekton-events-controller
-          image: ghcr.io/tektoncd/pipeline/events-a9042f7efb0cbade2a868a1ee5ddd52c:v1.18.0@sha256:3a255940accf019c4cb6065068e68720a381934dbdcdc1137e390d56999e99fa
+          image: ghcr.io/tektoncd/pipeline/events-a9042f7efb0cbade2a868a1ee5ddd52c:v1.19.0@sha256:53bcb51df8a4b8aed73e6a0ae0cf9a4e7a4dde95fac6f886d056cee58a4e26c3
           args: []
           volumeMounts:
             - name: config-logging
@@ -27151,13 +27157,13 @@ metadata:
     app.kubernetes.io/name: events
     app.kubernetes.io/component: events
     app.kubernetes.io/instance: default
-    app.kubernetes.io/version: "v1.18.0"
+    app.kubernetes.io/version: "v1.19.0"
     app.kubernetes.io/part-of: tekton-pipelines
     # tekton.dev/release value replaced with inputs.params.versionTag in pipeline/tekton/publish.yaml
-    pipeline.tekton.dev/release: "v1.18.0"
+    pipeline.tekton.dev/release: "v1.19.0"
     # labels below are related to istio and should not be used for resource lookup
     app: tekton-events-controller
-    version: "v1.18.0"
+    version: "v1.19.0"
   name: tekton-events-controller
   namespace: tekton-pipelines
 spec:
@@ -27628,8 +27634,10 @@ data:
     # Default if not specified: "none"
     metrics-protocol: prometheus
 
-    # Metrics endpoint (for grpc/http protocols)
-    # Default: empty (uses default OTLP endpoint)
+    # Metrics endpoint (required for grpc/http protocols)
+    # For http/protobuf, include the signal path, for example:
+    # http://otel-collector.observability.svc.cluster.local:4318/v1/metrics
+    # A URL without a path targets "/".
     metrics-endpoint: ""
 
     # Metrics export interval (e.g., "30s", "1m")
@@ -27641,8 +27649,10 @@ data:
     # Default: none
     tracing-protocol: none
 
-    # Tracing endpoint (for grpc/http protocols)
-    # Default: empty
+    # Tracing endpoint (required for grpc/http protocols)
+    # For http/protobuf, include the signal path, for example:
+    # http://otel-collector.observability.svc.cluster.local:4318/v1/traces
+    # A URL without a path targets "/".
     tracing-endpoint: ""
 
     # Tracing sampling rate (0.0 to 1.0)
@@ -27847,12 +27857,12 @@ metadata:
     app.kubernetes.io/name: resolvers
     app.kubernetes.io/component: resolvers
     app.kubernetes.io/instance: default
-    app.kubernetes.io/version: "v1.18.0"
+    app.kubernetes.io/version: "v1.19.0"
     app.kubernetes.io/part-of: tekton-pipelines
     # tekton.dev/release value replaced with inputs.params.versionTag in pipeline/tekton/publish.yaml
-    pipeline.tekton.dev/release: "v1.18.0"
+    pipeline.tekton.dev/release: "v1.19.0"
     # labels below are related to istio and should not be used for resource lookup
-    version: "v1.18.0"
+    version: "v1.19.0"
 spec:
   replicas: 1
   selector:
@@ -27867,13 +27877,13 @@ spec:
         app.kubernetes.io/name: resolvers
         app.kubernetes.io/component: resolvers
         app.kubernetes.io/instance: default
-        app.kubernetes.io/version: "v1.18.0"
+        app.kubernetes.io/version: "v1.19.0"
         app.kubernetes.io/part-of: tekton-pipelines
         # tekton.dev/release value replaced with inputs.params.versionTag in pipeline/tekton/publish.yaml
-        pipeline.tekton.dev/release: "v1.18.0"
+        pipeline.tekton.dev/release: "v1.19.0"
         # labels below are related to istio and should not be used for resource lookup
         app: tekton-pipelines-resolvers
-        version: "v1.18.0"
+        version: "v1.19.0"
     spec:
       affinity:
         nodeAffinity:
@@ -27898,7 +27908,7 @@ spec:
       serviceAccountName: tekton-pipelines-resolvers
       containers:
         - name: controller
-          image: ghcr.io/tektoncd/pipeline/resolvers-ff86b24f130c42b88983d3c13993056d:v1.18.0@sha256:206dec94a4de1675cd24461e482b56c322b28d4198c008e43814653c7123d68c
+          image: ghcr.io/tektoncd/pipeline/resolvers-ff86b24f130c42b88983d3c13993056d:v1.19.0@sha256:8b9ace9fc464c60e81f4b786ce28a657da58769a903faa0ceb54c807c9d4c84a
           command:
             - /sbin/tini
             - --
@@ -27984,13 +27994,13 @@ metadata:
     app.kubernetes.io/name: resolvers
     app.kubernetes.io/component: resolvers
     app.kubernetes.io/instance: default
-    app.kubernetes.io/version: "v1.18.0"
+    app.kubernetes.io/version: "v1.19.0"
     app.kubernetes.io/part-of: tekton-pipelines
     # tekton.dev/release value replaced with inputs.params.versionTag in pipeline/tekton/publish.yaml
-    pipeline.tekton.dev/release: "v1.18.0"
+    pipeline.tekton.dev/release: "v1.19.0"
     # labels below are related to istio and should not be used for resource lookup
     app: tekton-pipelines-remote-resolvers
-    version: "v1.18.0"
+    version: "v1.19.0"
   name: tekton-pipelines-remote-resolvers
   namespace: tekton-pipelines-resolvers
 spec:
@@ -28034,12 +28044,12 @@ metadata:
     app.kubernetes.io/name: webhook
     app.kubernetes.io/component: webhook
     app.kubernetes.io/instance: default
-    app.kubernetes.io/version: "v1.18.0"
+    app.kubernetes.io/version: "v1.19.0"
     app.kubernetes.io/part-of: tekton-pipelines
     # tekton.dev/release value replaced with inputs.params.versionTag in pipeline/tekton/publish.yaml
-    pipeline.tekton.dev/release: "v1.18.0"
+    pipeline.tekton.dev/release: "v1.19.0"
     # labels below are related to istio and should not be used for resource lookup
-    version: "v1.18.0"
+    version: "v1.19.0"
 spec:
   minReplicas: 1
   maxReplicas: 5
@@ -28082,12 +28092,12 @@ metadata:
     app.kubernetes.io/name: webhook
     app.kubernetes.io/component: webhook
     app.kubernetes.io/instance: default
-    app.kubernetes.io/version: "v1.18.0"
+    app.kubernetes.io/version: "v1.19.0"
     app.kubernetes.io/part-of: tekton-pipelines
     # tekton.dev/release value replaced with inputs.params.versionTag in pipeline/tekton/publish.yaml
-    pipeline.tekton.dev/release: "v1.18.0"
+    pipeline.tekton.dev/release: "v1.19.0"
     # labels below are related to istio and should not be used for resource lookup
-    version: "v1.18.0"
+    version: "v1.19.0"
 spec:
   selector:
     matchLabels:
@@ -28101,13 +28111,13 @@ spec:
         app.kubernetes.io/name: webhook
         app.kubernetes.io/component: webhook
         app.kubernetes.io/instance: default
-        app.kubernetes.io/version: "v1.18.0"
+        app.kubernetes.io/version: "v1.19.0"
         app.kubernetes.io/part-of: tekton-pipelines
         # tekton.dev/release value replaced with inputs.params.versionTag in pipeline/tekton/publish.yaml
-        pipeline.tekton.dev/release: "v1.18.0"
+        pipeline.tekton.dev/release: "v1.19.0"
         # labels below are related to istio and should not be used for resource lookup
         app: tekton-pipelines-webhook
-        version: "v1.18.0"
+        version: "v1.19.0"
     spec:
       affinity:
         nodeAffinity:
@@ -28134,7 +28144,7 @@ spec:
         - name: webhook
           # This is the Go import path for the binary that is containerized
           # and substituted here.
-          image: ghcr.io/tektoncd/pipeline/webhook-d4749e605405422fd87700164e31b2d1:v1.18.0@sha256:98e1c1f9e42fd7755724eb9706ffb8acf1b339b88f56347136b6aebab2e44fc3
+          image: ghcr.io/tektoncd/pipeline/webhook-d4749e605405422fd87700164e31b2d1:v1.19.0@sha256:edda0f299ee5eb9fb7e50597bebe99e4865bed9fa53d26a0d2da6549253da45e
           # Resource request required for autoscaler to take any action for a metric
           resources:
             requests:
@@ -28231,13 +28241,13 @@ metadata:
     app.kubernetes.io/name: webhook
     app.kubernetes.io/component: webhook
     app.kubernetes.io/instance: default
-    app.kubernetes.io/version: "v1.18.0"
+    app.kubernetes.io/version: "v1.19.0"
     app.kubernetes.io/part-of: tekton-pipelines
     # tekton.dev/release value replaced with inputs.params.versionTag in pipeline/tekton/publish.yaml
-    pipeline.tekton.dev/release: "v1.18.0"
+    pipeline.tekton.dev/release: "v1.19.0"
     # labels below are related to istio and should not be used for resource lookup
     app: tekton-pipelines-webhook
-    version: "v1.18.0"
+    version: "v1.19.0"
   name: tekton-pipelines-webhook
   namespace: tekton-pipelines
 spec:
