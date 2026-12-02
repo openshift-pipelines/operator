@@ -51,19 +51,6 @@ for i in $(seq 0 $((${LENGTH}-1))); do
     fi
 done
 
-# Third-party images pulled directly by operands: add (or update) them in relatedImages
-LENGTH=$(yq e '.extraRelatedImages | length' project.yaml)
-for i in $(seq 0 $((${LENGTH}-1))); do
-    NAME=$(yq e ".extraRelatedImages.${i}.name" project.yaml)
-    REFERENCE=$(yq e ".extraRelatedImages.${i}.value" project.yaml)
-    echo "${NAME}: ${REFERENCE} (relatedImages only)"
-    if [ "$(yq e "[.spec.relatedImages[] | select(.name == \"${NAME}\")] | length" $CSV_FILE)" -eq 0 ]; then
-      yq eval --inplace ".spec.relatedImages += [{\"image\": \"${REFERENCE}\", \"name\": \"${NAME}\"}]" $CSV_FILE
-    else
-      yq eval --inplace "(.spec.relatedImages[] | select(.name == \"${NAME}\") | .image) = \"${REFERENCE}\"" $CSV_FILE
-    fi
-done
-
 # Operator's specifics
 REFERENCE=$(update_image_reference "$(yq e '.images[] | select(.name == "OPENSHIFT_PIPELINES_OPERATOR_LIFECYCLE") | .value' project.yaml)")
 if [ $? -ne 1 ]; then
