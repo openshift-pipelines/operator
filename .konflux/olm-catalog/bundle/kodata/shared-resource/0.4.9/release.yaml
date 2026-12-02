@@ -560,7 +560,7 @@ spec:
           value: ""
         - name: RESERVED_SHARED_SECRET_NAMES
           value: 'openshift-etc-pki-entitlement: openshift-config-managed:etc-pki-entitlement'
-        image: registry.redhat.io/openshift-builds/openshift-builds-shared-resource-webhook-rhel10@sha256:d8918dca60597242bbc406d3b1f894969e71009d341211c77a7871e1f38861d9
+        image: registry.redhat.io/openshift-builds/openshift-builds-shared-resource-webhook-rhel10@sha256:e7e3f8c4c78fe7fb6a86b290d18bf7eff063dd6c1741451be4996929f62d3b5a
         imagePullPolicy: IfNotPresent
         name: shared-resource-csi-driver-webhook
         ports:
@@ -638,7 +638,7 @@ spec:
             fieldRef:
               apiVersion: v1
               fieldPath: spec.nodeName
-        image: registry.redhat.io/openshift4/ose-csi-node-driver-registrar-rhel9@sha256:7b877b60c173014354378438dd163202b561ed130cef5ab13f3624eed1fea43a
+        image: registry.redhat.io/openshift4/ose-csi-node-driver-registrar-rhel9@sha256:f94e2e21bb13248391e902e543e9a6fdb637070128ec9c68a0e06da43b5a3bf6
         name: node-driver-registrar
         resources:
           requests:
@@ -671,7 +671,7 @@ spec:
             fieldRef:
               apiVersion: v1
               fieldPath: spec.nodeName
-        image: registry.redhat.io/openshift-builds/openshift-builds-shared-resource-rhel10@sha256:e17ea560b5d1a7d46b38e237c2daa7b61337b08a0ddc6eba0c6903e400489ca5
+        image: registry.redhat.io/openshift-builds/openshift-builds-shared-resource-rhel10@sha256:e4e5789563c33ec51ed08d85e5880bf43aba564afd30b71db71677b2f91fd8e3
         imagePullPolicy: IfNotPresent
         name: shared-resource-csi-driver
         ports:
@@ -850,3 +850,15 @@ webhooks:
     scope: '*'
   sideEffects: None
   timeoutSeconds: 10
+
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: shared-resource-info
+  namespace: tekton-pipelines
+  labels:
+    app.kubernetes.io/instance: default
+    app.kubernetes.io/part-of: shared
+data:
+  version: "v0.4.9"
