@@ -107,27 +107,23 @@ func migrateNamespaceSyncParams(tc *TektonConfig) {
 	for _, p := range tc.Spec.Params {
 		switch p.Name {
 		case "createRbacResource":
-			if ns.CreatePipelineSA == nil {
-				ns.CreatePipelineSA = ptr.Bool(masterRBACEnabled)
-			}
+			// Always apply: an explicit legacy param is user intent and must
+			// override previously-defaulted typed fields (nil-only apply left
+			// createRbacResource=false as a no-op once NamespaceSync was
+			// defaulted to true — SRVKP-15914).
+			ns.CreatePipelineSA = ptr.Bool(masterRBACEnabled)
 			if !masterRBACEnabled {
 				// createRbacResource=false disabled all per-namespace RBAC in the
 				// old implementation. Carry that forward to the typed fields.
-				if ns.CreateSCCRoleBinding == nil {
-					ns.CreateSCCRoleBinding = ptr.Bool(false)
-				}
-				if ns.CreateEditRoleBinding == nil {
-					ns.CreateEditRoleBinding = ptr.Bool(false)
-				}
+				ns.CreateSCCRoleBinding = ptr.Bool(false)
+				ns.CreateEditRoleBinding = ptr.Bool(false)
 			}
 		case "createCABundleConfigMaps":
-			if ns.CreateCABundles == nil {
-				ns.CreateCABundles = ptr.Bool(p.Value != "false")
-			}
+			ns.CreateCABundles = ptr.Bool(p.Value != "false")
 		case "legacyPipelineRbac":
 			// legacyPipelineRbac only had effect when createRbacResource was
 			// enabled; the master switch took precedence when it was false.
-			if masterRBACEnabled && ns.CreateEditRoleBinding == nil {
+			if masterRBACEnabled {
 				ns.CreateEditRoleBinding = ptr.Bool(p.Value != "false")
 			}
 		default:
@@ -208,10 +204,7 @@ func (tc *TektonConfig) SetDefaults(ctx context.Context) {
 			}
 		}
 
-		if p := tc.Spec.Platforms.OpenShift.PipelinesAsCode; p != nil && p.Enable != nil && *p.Enable {
-			logger := logging.FromContext(ctx)
-			p.PACSettings.setPACDefaults(logger)
-		}
+		tc.SetPipelinesAsCodeDefaults(ctx)
 
 		// Central TLS is enabled by default on OpenShift; users may set
 		// enableCentralTLSConfig: false in the CR to opt out.
@@ -297,10 +290,7 @@ func (tc *TektonConfig) SetDefaults(ctx context.Context) {
 			tc.Spec.Platforms.Kubernetes.PipelinesAsCode.PACSettings.Settings = nil
 		}
 
-		if *tc.Spec.Platforms.Kubernetes.PipelinesAsCode.Enable {
-			logger := logging.FromContext(ctx)
-			tc.Spec.Platforms.Kubernetes.PipelinesAsCode.PACSettings.setPACDefaults(logger)
-		}
+		tc.SetPipelinesAsCodeDefaults(ctx)
 
 		// ShipwrightBuild is disabled by default on Kubernetes. Only default when the
 		// block is absent so an explicit user block (incl. enabled: true) is kept.
@@ -334,5 +324,28 @@ func (tc *TektonConfig) SetDefaults(ctx context.Context) {
 			value = strings.ToLower(value)
 			tc.Spec.Pruner.Resources[index] = value
 		}
+	}
+}
+
+// SetPipelinesAsCodeDefaults re-applies defaults to the current platform's
+// PipelinesAsCode settings on their own, without the rest of SetDefaults'
+// side effects. Exported so callers that only need PAC settings refreshed
+// against the currently-running operator's defaults (e.g. the upgrade path,
+// which must not depend on an admission webhook having already done so) can
+// call it directly instead of the full SetDefaults.
+func (tc *TektonConfig) SetPipelinesAsCodeDefaults(ctx context.Context) {
+	logger := logging.FromContext(ctx)
+
+	var p *PipelinesAsCode
+	if IsOpenShiftPlatform() {
+		if tc.Spec.Platforms.OpenShift != nil {
+			p = tc.Spec.Platforms.OpenShift.PipelinesAsCode
+		}
+	} else if tc.Spec.Platforms.Kubernetes != nil {
+		p = tc.Spec.Platforms.Kubernetes.PipelinesAsCode
+	}
+
+	if p != nil && p.Enable != nil && *p.Enable {
+		p.PACSettings.setPACDefaults(logger)
 	}
 }
