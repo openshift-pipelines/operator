@@ -6,7 +6,7 @@ metadata:
     pod-security.kubernetes.io/audit: privileged
     pod-security.kubernetes.io/enforce: privileged
     pod-security.kubernetes.io/warn: privileged
-  name: openshift-cluster-csi-drivers
+  name: shared-resource-csi-driver
 ---
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
@@ -328,19 +328,19 @@ apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: shared-resource-csi-driver-node
-  namespace: openshift-cluster-csi-drivers
+  namespace: shared-resource-csi-driver
 ---
 apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: shared-resource-csi-driver-webhook
-  namespace: openshift-cluster-csi-drivers
+  namespace: shared-resource-csi-driver
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
   name: shared-resource-csi-driver-node-prometheus
-  namespace: openshift-cluster-csi-drivers
+  namespace: shared-resource-csi-driver
 rules:
 - apiGroups:
   - ""
@@ -361,8 +361,6 @@ rules:
 - apiGroups:
   - ""
   resources:
-  - secrets
-  - configmaps
   - pods
   verbs:
   - get
@@ -403,7 +401,7 @@ apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
   name: shared-resource-csi-driver-node-prometheus
-  namespace: openshift-cluster-csi-drivers
+  namespace: shared-resource-csi-driver
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: Role
@@ -424,7 +422,7 @@ roleRef:
 subjects:
 - kind: ServiceAccount
   name: shared-resource-csi-driver-node
-  namespace: openshift-cluster-csi-drivers
+  namespace: shared-resource-csi-driver
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
@@ -437,7 +435,7 @@ roleRef:
 subjects:
 - kind: ServiceAccount
   name: shared-resource-csi-driver-node
-  namespace: openshift-cluster-csi-drivers
+  namespace: shared-resource-csi-driver
 ---
 apiVersion: v1
 data:
@@ -461,7 +459,7 @@ data:
       - openshift-config-operator
       - openshift-etcd-operator
       - openshift-apiserver-operator
-      - openshift-cluster-csi-drivers
+      - shared-resource-csi-driver
       - openshift-cluster-storage-operator
       - openshift-cluster-version
       - openshift-image-registry
@@ -475,7 +473,7 @@ data:
 kind: ConfigMap
 metadata:
   name: shared-resource-csi-driver-config
-  namespace: openshift-cluster-csi-drivers
+  namespace: shared-resource-csi-driver
 ---
 apiVersion: v1
 kind: ConfigMap
@@ -483,7 +481,7 @@ metadata:
   labels:
     config.openshift.io/inject-trusted-cabundle: "true"
   name: shared-resource-csi-driver-trusted-ca-bundle
-  namespace: openshift-cluster-csi-drivers
+  namespace: shared-resource-csi-driver
 ---
 apiVersion: v1
 kind: Service
@@ -493,7 +491,7 @@ metadata:
   labels:
     app: shared-resource-csi-driver-node
   name: shared-resource-csi-driver-node
-  namespace: openshift-cluster-csi-drivers
+  namespace: shared-resource-csi-driver
 spec:
   ports:
   - name: metrics
@@ -513,7 +511,7 @@ metadata:
   labels:
     name: shared-resource-csi-driver-webhook
   name: shared-resource-csi-driver-webhook
-  namespace: openshift-cluster-csi-drivers
+  namespace: shared-resource-csi-driver
 spec:
   ports:
   - name: webhook
@@ -531,7 +529,7 @@ metadata:
   labels:
     name: shared-resource-csi-driver-webhook
   name: shared-resource-csi-driver-webhook
-  namespace: openshift-cluster-csi-drivers
+  namespace: shared-resource-csi-driver
 spec:
   replicas: 1
   selector:
@@ -601,7 +599,7 @@ apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
   name: shared-resource-csi-driver
-  namespace: openshift-cluster-csi-drivers
+  namespace: shared-resource-csi-driver
 spec:
   maxUnavailable: 1
   selector:
@@ -614,7 +612,7 @@ metadata:
   labels:
     app: shared-resource-csi-driver-node
   name: shared-resource-csi-driver-node
-  namespace: openshift-cluster-csi-drivers
+  namespace: shared-resource-csi-driver
 spec:
   selector:
     matchLabels:
@@ -638,7 +636,7 @@ spec:
             fieldRef:
               apiVersion: v1
               fieldPath: spec.nodeName
-        image: registry.redhat.io/openshift4/ose-csi-node-driver-registrar-rhel9@sha256:f94e2e21bb13248391e902e543e9a6fdb637070128ec9c68a0e06da43b5a3bf6
+        image: registry.redhat.io/openshift4/ose-csi-node-driver-registrar-rhel9@sha256:8b33e17384b8ee01672c976b2894111b264758259473828a5535f8e267b8cdca
         name: node-driver-registrar
         resources:
           requests:
@@ -759,7 +757,7 @@ apiVersion: monitoring.coreos.com/v1
 kind: ServiceMonitor
 metadata:
   name: shared-resource-csi-driver-node
-  namespace: openshift-cluster-csi-drivers
+  namespace: shared-resource-csi-driver
 spec:
   endpoints:
   - bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
@@ -769,7 +767,7 @@ spec:
     scheme: https
     tlsConfig:
       caFile: /etc/prometheus/configmaps/serving-certs-ca-bundle/service-ca.crt
-      serverName: shared-resource-csi-driver-node.openshift-cluster-csi-drivers.svc
+      serverName: shared-resource-csi-driver-node.shared-resource-csi-driver.svc
   jobLabel: component
   selector:
     matchLabels:
@@ -804,7 +802,7 @@ webhooks:
   clientConfig:
     service:
       name: shared-resource-csi-driver-webhook
-      namespace: openshift-cluster-csi-drivers
+      namespace: shared-resource-csi-driver
       path: /resource-validation
       port: 443
   failurePolicy: Ignore
@@ -861,4 +859,4 @@ metadata:
     app.kubernetes.io/instance: default
     app.kubernetes.io/part-of: shared
 data:
-  version: "v0.4.9"
+  version: "v0.5.0"
