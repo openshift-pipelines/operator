@@ -17,11 +17,11 @@ on:
   workflow_dispatch:
     inputs:
       environment:
-        description: 'Select Environment'
+        description: "Select Environment"
         required: false
         type: choice
+        default: "production"
         options:
-          - staging
           - production
 concurrency:
   group: render-${{ github.ref }}-${{ github.run_id }}
@@ -90,7 +90,7 @@ jobs:
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
         with:
           commit_message: "chore: auto-generate OCP catalog JSONs"
-          file_pattern: '.konflux/olm-catalog/index/ olm/'
+          file_pattern: ".konflux/olm-catalog/index/ olm/"
 
       - name: Commit Changes and Generate PR
         if: github.event_name != 'pull_request'
@@ -100,18 +100,18 @@ jobs:
           BASE_BRANCH=${GITHUB_REF#refs/heads/}
           SOURCE_BRANCH=actions/update/operator-update-catalog-${BASE_BRANCH}
           git checkout -b ${SOURCE_BRANCH}
-          
+
           git add .konflux/olm-catalog/index/ olm/
-          
+
           if [[ -z $(git status --porcelain --untracked-files=no) ]]; then
             echo "No change, exiting"
             exit 0
           fi
-          
+
           git commit -F- <<EOF
           [bot:${BASE_BRANCH}] Update  catalog
           EOF
-          
+
           git push -f origin ${SOURCE_BRANCH}
           if [ "$(gh pr list --base ${BASE_BRANCH} --head ${SOURCE_BRANCH} --json url --jq 'length')" = "0" ]; then
             echo "creating PR..."
