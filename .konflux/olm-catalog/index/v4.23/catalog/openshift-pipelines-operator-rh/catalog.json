@@ -33,7 +33,7 @@
     "schema": "olm.bundle",
     "name": "openshift-pipelines-operator-rh.v1.25.0",
     "package": "openshift-pipelines-operator-rh",
-    "image": "quay.io/openshift-pipeline/pipelines-operator-bundle@sha256:9ccb989e75cbaca00cfc1354acc5fa9454ca84a2e84feddd8c1045ba69f3833e",
+    "image": "quay.io/openshift-pipeline/pipelines-operator-bundle@sha256:77ae27ae077feb2f158f1ea99259a70a47e7fd2fbfffb223ef675812207974d3",
     "properties": [
         {
             "type": "olm.gvk",
@@ -179,7 +179,7 @@
                     "categories": "Developer Tools, Integration & Delivery",
                     "certified": "false",
                     "console.openshift.io/plugins": "[\"pipelines-console-plugin\"]",
-                    "containerImage": "registry.redhat.io/openshift-pipelines/pipelines-rhel9-operator@sha256:84e9e040cc24eebac30b3e3415f0ce7ce4caafc9d6c7f9cc2fe8edbe6746db7d",
+                    "containerImage": "quay.io/openshift-pipeline/pipelines-rhel9-operator@sha256:8ae73dfbae8cca06eccb44d70eefb2b13e6291cdb9111f5b8e9188ce3aa50fd8",
                     "description": "Red Hat OpenShift Pipelines is a cloud-native CI/CD solution for building pipelines using Tekton concepts which run natively on OpenShift and Kubernetes.",
                     "features.operators.openshift.io/cnf": "false",
                     "features.operators.openshift.io/cni": "false",
@@ -879,244 +879,240 @@
     ],
     "relatedImages": [
         {
-            "name": "",
-            "image": "quay.io/openshift-pipeline/pipelines-operator-bundle@sha256:9ccb989e75cbaca00cfc1354acc5fa9454ca84a2e84feddd8c1045ba69f3833e"
-        },
-        {
-            "name": "SHIPWRIGHT_BUILD_STRATEGY_UBI10",
-            "image": "registry.access.redhat.com/ubi10@sha256:ccb838d655199bff6a77fc4296a2b2a44e00163dabd0ba8b0d9030f281ec935f"
-        },
-        {
-            "name": "IMAGE_SHIPWRIGHT_BUILD_SHIPWRIGHT_BUILD",
-            "image": "registry.redhat.io/openshift-builds/openshift-builds-controller-rhel10@sha256:9dc58bff72ffe2ed6cf346b095f712714b69f9e101556cc368685ba66443b9c9"
-        },
-        {
-            "name": "IMAGE_SHIPWRIGHT_BUILD_GIT_CONTAINER_IMAGE",
-            "image": "registry.redhat.io/openshift-builds/openshift-builds-git-cloner-rhel10@sha256:eae83f8f52362abf2191a717b19faf9811ad689d2857c38201b95b87fc6187e6"
-        },
-        {
-            "name": "IMAGE_SHIPWRIGHT_BUILD_BUNDLE_CONTAINER_IMAGE",
-            "image": "registry.redhat.io/openshift-builds/openshift-builds-image-bundler-rhel10@sha256:2cab1f8aefef9ccf35d7512691505512bea68f421f219cc28ce14468e750a9db"
-        },
-        {
-            "name": "IMAGE_SHIPWRIGHT_BUILD_IMAGE_PROCESSING_CONTAINER_IMAGE",
-            "image": "registry.redhat.io/openshift-builds/openshift-builds-image-processing-rhel10@sha256:d054d8456e3e10299ff2032da471776115a393e73853ce041e57caeff26c4c97"
-        },
-        {
-            "name": "IMAGE_SHARED_RESOURCE_SHARED_RESOURCE_CSI_DRIVER",
-            "image": "registry.redhat.io/openshift-builds/openshift-builds-shared-resource-rhel10@sha256:e4e5789563c33ec51ed08d85e5880bf43aba564afd30b71db71677b2f91fd8e3"
-        },
-        {
-            "name": "IMAGE_SHARED_RESOURCE_SHARED_RESOURCE_CSI_DRIVER_WEBHOOK",
-            "image": "registry.redhat.io/openshift-builds/openshift-builds-shared-resource-webhook-rhel10@sha256:e7e3f8c4c78fe7fb6a86b290d18bf7eff063dd6c1741451be4996929f62d3b5a"
-        },
-        {
-            "name": "IMAGE_SHIPWRIGHT_BUILD_WAITER_CONTAINER_IMAGE",
-            "image": "registry.redhat.io/openshift-builds/openshift-builds-waiters-rhel10@sha256:8ab2597131650c3e8a437cd06e129456351bf84a4103dbde74cd47590fb80ffa"
-        },
-        {
-            "name": "IMAGE_SHIPWRIGHT_BUILD_SHIPWRIGHT_BUILD_WEBHOOK",
-            "image": "registry.redhat.io/openshift-builds/openshift-builds-webhook-rhel10@sha256:5e778b837f20150459176c415a18a59118ac4555e7f9f6d580905530e9cb3aff"
+            "name": "IMAGE_ADDONS_CACHE_UPLOAD",
+            "image": "quay.io/openshift-pipeline/pipelines-cache-rhel9@sha256:ead5721df5956da7012e349cd5708eb544db2e593d7573ad7f7bf298a0fce2fe"
         },
         {
             "name": "IMAGE_ADDONS_CACHE_FETCH",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-cache-rhel9@sha256:ead5721df5956da7012e349cd5708eb544db2e593d7573ad7f7bf298a0fce2fe"
-        },
-        {
-            "name": "IMAGE_ADDONS_CACHE_UPLOAD",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-cache-rhel9@sha256:ead5721df5956da7012e349cd5708eb544db2e593d7573ad7f7bf298a0fce2fe"
+            "image": "quay.io/openshift-pipeline/pipelines-cache-rhel9@sha256:ead5721df5956da7012e349cd5708eb544db2e593d7573ad7f7bf298a0fce2fe"
         },
         {
             "name": "IMAGE_CHAINS_TEKTON_CHAINS_CONTROLLER",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-chains-controller-rhel9@sha256:b1c7449add3f0cb722787f553d62a918a7784e3856b7defff3194618c365bbd7"
-        },
-        {
-            "name": "IMAGE_JOB_PRUNER_TKN",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-cli-tkn-rhel9@sha256:4846035707ae97235d0389d270f2577ed8e8a38b6ea8532488605106e2cd6fd9"
+            "image": "quay.io/openshift-pipeline/pipelines-chains-controller-rhel9@sha256:b1c7449add3f0cb722787f553d62a918a7784e3856b7defff3194618c365bbd7"
         },
         {
             "name": "IMAGE_ADDONS_PARAM_TKN_IMAGE",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-cli-tkn-rhel9@sha256:4846035707ae97235d0389d270f2577ed8e8a38b6ea8532488605106e2cd6fd9"
+            "image": "quay.io/openshift-pipeline/pipelines-cli-tkn-rhel9@sha256:0d63d41c46c7ecc2646aac9ab9961a1914693dcb7b89548f16d7e91c73c4cfd0"
+        },
+        {
+            "name": "IMAGE_JOB_PRUNER_TKN",
+            "image": "quay.io/openshift-pipeline/pipelines-cli-tkn-rhel9@sha256:0d63d41c46c7ecc2646aac9ab9961a1914693dcb7b89548f16d7e91c73c4cfd0"
         },
         {
             "name": "IMAGE_ADDONS_TKN",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-cli-tkn-rhel9@sha256:4846035707ae97235d0389d270f2577ed8e8a38b6ea8532488605106e2cd6fd9"
+            "image": "quay.io/openshift-pipeline/pipelines-cli-tkn-rhel9@sha256:0d63d41c46c7ecc2646aac9ab9961a1914693dcb7b89548f16d7e91c73c4cfd0"
         },
         {
             "name": "IMAGE_PIPELINES_CONSOLE_PLUGIN_LEGACY",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-console-plugin-pf5-rhel9@sha256:aa79adbc17cb97d5d4af961de383704a5290978bfa8bc50e632ffee46363f20a"
+            "image": "quay.io/openshift-pipeline/pipelines-console-plugin-pf5-rhel9@sha256:aa79adbc17cb97d5d4af961de383704a5290978bfa8bc50e632ffee46363f20a"
         },
         {
             "name": "IMAGE_PIPELINES_CONSOLE_PLUGIN",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-console-plugin-rhel9@sha256:dd2814d04636bc4e232add787cb7b6aafec9e4c8271177dfb7cab0061c08a2a0"
+            "image": "quay.io/openshift-pipeline/pipelines-console-plugin-rhel9@sha256:ded0d1931de5e49c9627f79edd5f0a917b1f39fe04f27ebade500d66492f20d5"
         },
         {
             "name": "IMAGE_PIPELINES_TEKTON_PIPELINES_CONTROLLER",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-controller-rhel9@sha256:659d0717d977656a4817dc86b0bbf49a538a2b04274d96ef471e4e72343c48ab"
-        },
-        {
-            "name": "IMAGE_PIPELINES_ARG__ENTRYPOINT_IMAGE",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-entrypoint-rhel9@sha256:3d305c8660d809c3359a50539a44e1d877d003fc866e8090140f8078b6ea9059"
+            "image": "quay.io/openshift-pipeline/pipelines-controller-rhel9@sha256:429fde508c95ca09f78ca1c7ee919d5dbff8a0dc1707a37e785c684fdc1e3cfe"
         },
         {
             "name": "IMAGE_PIPELINES_ARG__SHELL_IMAGE",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-entrypoint-rhel9@sha256:3d305c8660d809c3359a50539a44e1d877d003fc866e8090140f8078b6ea9059"
+            "image": "quay.io/openshift-pipeline/pipelines-entrypoint-rhel9@sha256:3af3a3020acde02ba06aaea3b0a1f297884eec0c719302ca61643c1874dad2a7"
+        },
+        {
+            "name": "IMAGE_PIPELINES_ARG__ENTRYPOINT_IMAGE",
+            "image": "quay.io/openshift-pipeline/pipelines-entrypoint-rhel9@sha256:3af3a3020acde02ba06aaea3b0a1f297884eec0c719302ca61643c1874dad2a7"
         },
         {
             "name": "IMAGE_PIPELINES_TEKTON_EVENTS_CONTROLLER",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-events-rhel9@sha256:48aeb22215f74383fe179ad230599d76b14c1ccb5d685c2e38d1ec5759be180e"
-        },
-        {
-            "name": "IMAGE_ADDONS_REPORT",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-git-init-rhel9@sha256:ab355dd29dfe1aa3fd66bb87f6d16cef3b7da74a8c6501dc62ad5e4d184c7423"
-        },
-        {
-            "name": "IMAGE_ADDONS_PREPARE_AND_RUN",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-git-init-rhel9@sha256:ab355dd29dfe1aa3fd66bb87f6d16cef3b7da74a8c6501dc62ad5e4d184c7423"
-        },
-        {
-            "name": "IMAGE_ADDONS_GIT_CLONE",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-git-init-rhel9@sha256:ab355dd29dfe1aa3fd66bb87f6d16cef3b7da74a8c6501dc62ad5e4d184c7423"
-        },
-        {
-            "name": "IMAGE_ADDONS_GIT_RUN",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-git-init-rhel9@sha256:ab355dd29dfe1aa3fd66bb87f6d16cef3b7da74a8c6501dc62ad5e4d184c7423"
-        },
-        {
-            "name": "IMAGE_ADDONS_PARAM_GITINITIMAGE",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-git-init-rhel9@sha256:ab355dd29dfe1aa3fd66bb87f6d16cef3b7da74a8c6501dc62ad5e4d184c7423"
+            "image": "quay.io/openshift-pipeline/pipelines-events-rhel9@sha256:0016870a4e86afc45a4067591c95b41eb1cf7cef9a4512770650abbfd9577c3c"
         },
         {
             "name": "IMAGE_PIPELINES_ARG__GIT_IMAGE",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-git-init-rhel9@sha256:ab355dd29dfe1aa3fd66bb87f6d16cef3b7da74a8c6501dc62ad5e4d184c7423"
+            "image": "quay.io/openshift-pipeline/pipelines-git-init-rhel9@sha256:bc6ab3908565c20c95352e8669415786eb38164b3292ecc15848a81ad51078b0"
+        },
+        {
+            "name": "IMAGE_ADDONS_REPORT",
+            "image": "quay.io/openshift-pipeline/pipelines-git-init-rhel9@sha256:bc6ab3908565c20c95352e8669415786eb38164b3292ecc15848a81ad51078b0"
+        },
+        {
+            "name": "IMAGE_ADDONS_GIT_CLONE",
+            "image": "quay.io/openshift-pipeline/pipelines-git-init-rhel9@sha256:bc6ab3908565c20c95352e8669415786eb38164b3292ecc15848a81ad51078b0"
+        },
+        {
+            "name": "IMAGE_ADDONS_PREPARE_AND_RUN",
+            "image": "quay.io/openshift-pipeline/pipelines-git-init-rhel9@sha256:bc6ab3908565c20c95352e8669415786eb38164b3292ecc15848a81ad51078b0"
+        },
+        {
+            "name": "IMAGE_ADDONS_GIT_RUN",
+            "image": "quay.io/openshift-pipeline/pipelines-git-init-rhel9@sha256:bc6ab3908565c20c95352e8669415786eb38164b3292ecc15848a81ad51078b0"
+        },
+        {
+            "name": "IMAGE_ADDONS_PARAM_GITINITIMAGE",
+            "image": "quay.io/openshift-pipeline/pipelines-git-init-rhel9@sha256:bc6ab3908565c20c95352e8669415786eb38164b3292ecc15848a81ad51078b0"
         },
         {
             "name": "IMAGE_KUEUE_MANAGER",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-kueue-rhel9@sha256:b4390a63329390dcc90fbbd5538d8c31fe2763480dcec57733c0480f664d8e02"
+            "image": "quay.io/openshift-pipeline/pipelines-kueue-rhel9@sha256:b4390a63329390dcc90fbbd5538d8c31fe2763480dcec57733c0480f664d8e02"
         },
         {
             "name": "IMAGE_KUEUE_WEBHOOK",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-kueue-rhel9@sha256:b4390a63329390dcc90fbbd5538d8c31fe2763480dcec57733c0480f664d8e02"
+            "image": "quay.io/openshift-pipeline/pipelines-kueue-rhel9@sha256:b4390a63329390dcc90fbbd5538d8c31fe2763480dcec57733c0480f664d8e02"
         },
         {
             "name": "IMAGE_MAG_TEKTON_TASKGROUP_CONTROLLER",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-manual-approval-gate-controller-rhel9@sha256:3d0ebdd779f20d61babc80551f3875480c94f9d71fc0b314a19cfcfc843b16b4"
+            "image": "quay.io/openshift-pipeline/pipelines-manual-approval-gate-controller-rhel9@sha256:6612edcef1220baeacb4d0b76b8e0c2fd6570d41d0bb84caff2c6dc014ca41d1"
         },
         {
             "name": "IMAGE_MAG_MANUAL_APPROVAL",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-manual-approval-gate-webhook-rhel9@sha256:461c41e63ef6db89e401274ba38fe5f1821252982bb708da2b7b7035d7d2a345"
+            "image": "quay.io/openshift-pipeline/pipelines-manual-approval-gate-webhook-rhel9@sha256:cfb8ed1ed25cc1ff71edc8925046f19b5cecafa59be6dae9159ab5da60822cc2"
         },
         {
             "name": "IMAGE_MULTICLUSTERPROXYAAE_PROXY_AAE",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-multicluster-proxy-aae-rhel9@sha256:18a4cbf0271916f5a2addf7b5340eb3ff93ea676906e4472bdaed637d1e0cfc3"
+            "image": "quay.io/openshift-pipeline/pipelines-multicluster-proxy-aae-rhel9@sha256:0a0d17cc7129e5091e4f2a7272b32acaf28d62362f58581ef6c7df98fa9d0542"
         },
         {
             "name": "IMAGE_MULTIKUEUE_PLUGIN_CONTROLLER",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-multikueue-plugin-rhel9@sha256:4dfff4c42eda53ed37a1eaa347b9d154cea2dc543cf7a9823d9d51b0285e6a67"
+            "image": "quay.io/openshift-pipeline/pipelines-multikueue-plugin-rhel9@sha256:4dfff4c42eda53ed37a1eaa347b9d154cea2dc543cf7a9823d9d51b0285e6a67"
         },
         {
             "name": "IMAGE_PIPELINES_ARG__NOP_IMAGE",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-nop-rhel9@sha256:f3e53f6fc18d8f2f8a9806d6a46c7b80de2d03693f757c2e9ffb26e198c683ff"
+            "image": "quay.io/openshift-pipeline/pipelines-nop-rhel9@sha256:ff76b17426d1e7bc6bf72980b77ab2c37e86504859e1a512941337c64501ee3a"
         },
         {
             "name": "IMAGE_ADDONS_OPC",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-opc-rhel9@sha256:fa28a295d942d21f29a1fa8aa1ecfd975aefed48a5f12b4711d2470a1d56745f"
+            "image": "quay.io/openshift-pipeline/pipelines-opc-rhel9@sha256:0b540a1045506d385da2614a9c3d4ce9ef639537d7948b827bd22ae97f3af7bf"
+        },
+        {
+            "name": "",
+            "image": "quay.io/openshift-pipeline/pipelines-operator-bundle@sha256:77ae27ae077feb2f158f1ea99259a70a47e7fd2fbfffb223ef675812207974d3"
         },
         {
             "name": "IMAGE_PIPELINES_PROXY",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-operator-proxy-rhel9@sha256:b62ed0dca94cffcb1a33efc948f81ae266da4cadb21816732955723001177bbf"
+            "image": "quay.io/openshift-pipeline/pipelines-operator-proxy-rhel9@sha256:ca173d1fc94057d21be15b07e2c7b5d3fd9cd9aee932c8b8da3e447a0be8b41b"
         },
         {
             "name": "TEKTON_OPERATOR_WEBHOOK",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-operator-webhook-rhel9@sha256:39f9d2636ae6735f0468ca7581b614f61d08c9630c956b8d347a769e5e10b2bf"
+            "image": "quay.io/openshift-pipeline/pipelines-operator-webhook-rhel9@sha256:f8c8a3b86ad97f70695e3222bc67ac690c2dcd08833fc71798da6c9b72a45936"
         },
         {
             "name": "IMAGE_PAC_PAC_CLI",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-pipelines-as-code-cli-rhel9@sha256:fb7f57e954d6d58b0a48ba33baaa9ac09eaf7b3a6a6a4fef3b04c7d63801a636"
+            "image": "quay.io/openshift-pipeline/pipelines-pipelines-as-code-cli-rhel9@sha256:fb7f57e954d6d58b0a48ba33baaa9ac09eaf7b3a6a6a4fef3b04c7d63801a636"
         },
         {
             "name": "IMAGE_PAC_PAC_CONTROLLER",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-pipelines-as-code-controller-rhel9@sha256:f03c00f1da749a7eae3aa070af55bdf2fe9d5318cbe87748d4d64b955d3a187b"
+            "image": "quay.io/openshift-pipeline/pipelines-pipelines-as-code-controller-rhel9@sha256:f03c00f1da749a7eae3aa070af55bdf2fe9d5318cbe87748d4d64b955d3a187b"
         },
         {
             "name": "IMAGE_PAC_PAC_WATCHER",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-pipelines-as-code-watcher-rhel9@sha256:f0f5ed1f09cce771435d9add2374c014a103582d73f1d3af603189b3a2c4f477"
+            "image": "quay.io/openshift-pipeline/pipelines-pipelines-as-code-watcher-rhel9@sha256:f0f5ed1f09cce771435d9add2374c014a103582d73f1d3af603189b3a2c4f477"
         },
         {
             "name": "IMAGE_PAC_PAC_WEBHOOK",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-pipelines-as-code-webhook-rhel9@sha256:7cd09981d56108c3263a33a906f7953a34f60f5b3799d756cd401920b8a2b836"
+            "image": "quay.io/openshift-pipeline/pipelines-pipelines-as-code-webhook-rhel9@sha256:7cd09981d56108c3263a33a906f7953a34f60f5b3799d756cd401920b8a2b836"
         },
         {
             "name": "IMAGE_PRUNER_CONTROLLER",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-pruner-controller-rhel9@sha256:469c76d350fe848b5da3a872c147fae026b9a4e4d658e76af5357f943597213b"
+            "image": "quay.io/openshift-pipeline/pipelines-pruner-controller-rhel9@sha256:469c76d350fe848b5da3a872c147fae026b9a4e4d658e76af5357f943597213b"
         },
         {
             "name": "IMAGE_PRUNER_WEBHOOK",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-pruner-webhook-rhel9@sha256:6c78d317d1f77ee119f6742dd5b70ef52c9cdd92ee51834715baa1fb5b972e6c"
+            "image": "quay.io/openshift-pipeline/pipelines-pruner-webhook-rhel9@sha256:6c78d317d1f77ee119f6742dd5b70ef52c9cdd92ee51834715baa1fb5b972e6c"
         },
         {
             "name": "IMAGE_PIPELINES_CONTROLLER",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-resolvers-rhel9@sha256:462cbf8dbe7b4b38484d3f188c8121d5afcc982b8f1f82a8adcb03cb3be95798"
+            "image": "quay.io/openshift-pipeline/pipelines-resolvers-rhel9@sha256:058765e240eba3ee98696c035486c1aacfefbeb59ac249a32b41ccafe6df79bb"
         },
         {
             "name": "IMAGE_RESULTS_API",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-results-api-rhel9@sha256:b889a332f96bdf6bebbf07860980099fd1da9386872e6e092db7c8a277476e62"
+            "image": "quay.io/openshift-pipeline/pipelines-results-api-rhel9@sha256:b889a332f96bdf6bebbf07860980099fd1da9386872e6e092db7c8a277476e62"
         },
         {
             "name": "IMAGE_RESULTS_RETENTION_POLICY_AGENT",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-results-retention-policy-agent-rhel9@sha256:cb97efe92a5ec453b42f6b20a4001935a10583a8e06c890cbc5f512638a97e75"
+            "image": "quay.io/openshift-pipeline/pipelines-results-retention-policy-agent-rhel9@sha256:cb97efe92a5ec453b42f6b20a4001935a10583a8e06c890cbc5f512638a97e75"
         },
         {
             "name": "IMAGE_RESULTS_WATCHER",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-results-watcher-rhel9@sha256:0be766752b1f629fbb2c83e1e5858352c85e8766d1b568c657a53ac548864cad"
+            "image": "quay.io/openshift-pipeline/pipelines-results-watcher-rhel9@sha256:0be766752b1f629fbb2c83e1e5858352c85e8766d1b568c657a53ac548864cad"
         },
         {
             "name": "OPENSHIFT_PIPELINES_OPERATOR_CLUSTER_OPERATIONS",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-rhel9-operator@sha256:84e9e040cc24eebac30b3e3415f0ce7ce4caafc9d6c7f9cc2fe8edbe6746db7d"
+            "image": "quay.io/openshift-pipeline/pipelines-rhel9-operator@sha256:8ae73dfbae8cca06eccb44d70eefb2b13e6291cdb9111f5b8e9188ce3aa50fd8"
         },
         {
             "name": "OPENSHIFT_PIPELINES_OPERATOR_LIFECYCLE",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-rhel9-operator@sha256:84e9e040cc24eebac30b3e3415f0ce7ce4caafc9d6c7f9cc2fe8edbe6746db7d"
-        },
-        {
-            "name": "IMAGE_ADDONS_TKN_CLI_SERVE",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-serve-tkn-cli-rhel9@sha256:e6a9614cf9a718649ed6735718033dd357b5ebec1ad543215c8c95220bd08b88"
+            "image": "quay.io/openshift-pipeline/pipelines-rhel9-operator@sha256:8ae73dfbae8cca06eccb44d70eefb2b13e6291cdb9111f5b8e9188ce3aa50fd8"
         },
         {
             "name": "IMAGE_ADDONS_TKN_CLI_SERVE_INIT_CONFIG",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-serve-tkn-cli-rhel9@sha256:e6a9614cf9a718649ed6735718033dd357b5ebec1ad543215c8c95220bd08b88"
+            "image": "quay.io/openshift-pipeline/pipelines-serve-tkn-cli-rhel9@sha256:853fe52081d7b163c21785704cd6b65a3d2beaa738417776044f61713e313399"
+        },
+        {
+            "name": "IMAGE_ADDONS_TKN_CLI_SERVE",
+            "image": "quay.io/openshift-pipeline/pipelines-serve-tkn-cli-rhel9@sha256:853fe52081d7b163c21785704cd6b65a3d2beaa738417776044f61713e313399"
         },
         {
             "name": "IMAGE_PIPELINES_ARG__SIDECARLOGRESULTS_IMAGE",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-sidecarlogresults-rhel9@sha256:64e92d5ae587457e641db8a32be9946422bcf1eab8223465610e19d085ef6e7a"
+            "image": "quay.io/openshift-pipeline/pipelines-sidecarlogresults-rhel9@sha256:70159130980b9b9baf08f26e76c88ccca07d1b93c7063721771afa6e55833098"
         },
         {
             "name": "IMAGE_SYNCER_SERVICE_WORKLOAD_CONTROLLER",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-syncer-service-rhel9@sha256:b7614ed18e0a1b22b200c85f6f35f0ec1d38c46cc039038703ca2321931ea2e0"
+            "image": "quay.io/openshift-pipeline/pipelines-syncer-service-rhel9@sha256:b7614ed18e0a1b22b200c85f6f35f0ec1d38c46cc039038703ca2321931ea2e0"
         },
         {
             "name": "IMAGE_TRIGGERS_TEKTON_TRIGGERS_CONTROLLER",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-triggers-controller-rhel9@sha256:6f8b69d843172fda85009ec0bf439278613b256cc5a1af45961662f8488d9c83"
+            "image": "quay.io/openshift-pipeline/pipelines-triggers-controller-rhel9@sha256:6f8b69d843172fda85009ec0bf439278613b256cc5a1af45961662f8488d9c83"
         },
         {
             "name": "IMAGE_TRIGGERS_TEKTON_TRIGGERS_CORE_INTERCEPTORS",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-triggers-core-interceptors-rhel9@sha256:818763f3c881bcb7e2ba8d4b89b96049a93f71313605db44dadc8679358e9edb"
+            "image": "quay.io/openshift-pipeline/pipelines-triggers-core-interceptors-rhel9@sha256:818763f3c881bcb7e2ba8d4b89b96049a93f71313605db44dadc8679358e9edb"
         },
         {
             "name": "IMAGE_TRIGGERS_ARG__EL_IMAGE",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-triggers-eventlistenersink-rhel9@sha256:d06e51182b86f1462ba93a4ccdaffe1b41ab2827bee7dae884d72434df162aef"
+            "image": "quay.io/openshift-pipeline/pipelines-triggers-eventlistenersink-rhel9@sha256:d06e51182b86f1462ba93a4ccdaffe1b41ab2827bee7dae884d72434df162aef"
         },
         {
             "name": "IMAGE_TRIGGERS_WEBHOOK",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-triggers-webhook-rhel9@sha256:c31cefbfc2a7d41463732ca74f82b8e3f4ef618442e5a4f0385902458a33b8e3"
+            "image": "quay.io/openshift-pipeline/pipelines-triggers-webhook-rhel9@sha256:c31cefbfc2a7d41463732ca74f82b8e3f4ef618442e5a4f0385902458a33b8e3"
         },
         {
             "name": "IMAGE_PIPELINES_WEBHOOK",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-webhook-rhel9@sha256:6ad8e5fdca3bb5bf25c97bc9aa1d59878553c6ef388e062d0d3bb7eff944f58a"
+            "image": "quay.io/openshift-pipeline/pipelines-webhook-rhel9@sha256:8dd0a60670c7186c8d23ae05a131332e384b6d59d348d3a55d25c3f6d3a651da"
         },
         {
             "name": "IMAGE_PIPELINES_ARG__WORKINGDIRINIT_IMAGE",
-            "image": "registry.redhat.io/openshift-pipelines/pipelines-workingdirinit-rhel9@sha256:05207a4bdcef62646d9c2f2add52b39d09898c57fb32f523848c8cd42961d295"
+            "image": "quay.io/openshift-pipeline/pipelines-workingdirinit-rhel9@sha256:763e9943ed00310d0bb3be0d786df80888e6071976020bcb1a91bd2dd589002e"
+        },
+        {
+            "name": "IMAGE_SHIPWRIGHT_BUILD_SHIPWRIGHT_BUILD",
+            "image": "registry.redhat.io/openshift-builds/openshift-builds-controller-rhel9@sha256:347c940785732eb99e45fa77b5c8c5d7cdeb8d36a87eed8d624aa5aee05c775f"
+        },
+        {
+            "name": "IMAGE_SHIPWRIGHT_BUILD_GIT_CONTAINER_IMAGE",
+            "image": "registry.redhat.io/openshift-builds/openshift-builds-git-cloner-rhel9@sha256:9ea745ccb4df01e326dbde4191c2e29f572f4a8a0f6eef8bb9a8af4657961015"
+        },
+        {
+            "name": "IMAGE_SHIPWRIGHT_BUILD_BUNDLE_CONTAINER_IMAGE",
+            "image": "registry.redhat.io/openshift-builds/openshift-builds-image-bundler-rhel9@sha256:a2270a8fcc00879dbb30a2cf6c210abbd9f136b0fdaaec41555a86e2a2dd4f5d"
+        },
+        {
+            "name": "IMAGE_SHIPWRIGHT_BUILD_IMAGE_PROCESSING_CONTAINER_IMAGE",
+            "image": "registry.redhat.io/openshift-builds/openshift-builds-image-processing-rhel9@sha256:c271df92bac7065a9d516ffa9ac14e73e3a625b46b32199cb19c9ccda8015c48"
+        },
+        {
+            "name": "IMAGE_SHARED_RESOURCE_SHARED_RESOURCE_CSI_DRIVER",
+            "image": "registry.redhat.io/openshift-builds/openshift-builds-shared-resource-rhel9@sha256:a1adfabfa77d3f530878cd806a867529cde108172e873d7df7787ad1476e9f5b"
+        },
+        {
+            "name": "IMAGE_SHARED_RESOURCE_SHARED_RESOURCE_CSI_DRIVER_WEBHOOK",
+            "image": "registry.redhat.io/openshift-builds/openshift-builds-shared-resource-webhook-rhel9@sha256:e6a6f15dd30b62a2cdd244f4a7aed6467c40880431bd99da622bae13ed510e55"
+        },
+        {
+            "name": "IMAGE_SHIPWRIGHT_BUILD_WAITER_CONTAINER_IMAGE",
+            "image": "registry.redhat.io/openshift-builds/openshift-builds-waiters-rhel9@sha256:37e65bfb6991e6e53c60f90f1f5a6f83b689963c79b0a224a474d23cbcde8559"
+        },
+        {
+            "name": "IMAGE_SHIPWRIGHT_BUILD_SHIPWRIGHT_BUILD_WEBHOOK",
+            "image": "registry.redhat.io/openshift-builds/openshift-builds-webhook-rhel9@sha256:9c212e0d9639d3323e06741561c5a836f703f8dd166578fe9720038cd6af52d7"
         },
         {
             "name": "IMAGE_ADDONS_KN",
@@ -1128,31 +1124,35 @@
         },
         {
             "name": "IMAGE_SHARED_RESOURCE_NODE_DRIVER_REGISTRAR",
-            "image": "registry.redhat.io/openshift4/ose-csi-node-driver-registrar-rhel9@sha256:8b33e17384b8ee01672c976b2894111b264758259473828a5535f8e267b8cdca"
-        },
-        {
-            "name": "IMAGE_ADDONS_S2I_BUILD",
-            "image": "registry.redhat.io/rhel9/buildah@sha256:1e24daf13254953da8bb2ccf7c9ea0cbed9ea44fed333e38476d81a100284ab8"
-        },
-        {
-            "name": "IMAGE_ADDONS_BUILD",
-            "image": "registry.redhat.io/rhel9/buildah@sha256:1e24daf13254953da8bb2ccf7c9ea0cbed9ea44fed333e38476d81a100284ab8"
+            "image": "registry.redhat.io/openshift4/ose-csi-node-driver-registrar-rhel9@sha256:0202261cbf19ccba0c4e245837f4ba94f2e6681dd72868a82606c1ecf5fb25c1"
         },
         {
             "name": "IMAGE_ADDONS_PARAM_BUILDER_IMAGE",
-            "image": "registry.redhat.io/rhel9/buildah@sha256:1e24daf13254953da8bb2ccf7c9ea0cbed9ea44fed333e38476d81a100284ab8"
+            "image": "registry.redhat.io/rhel9/buildah@sha256:145738f702164cf0c0eeab58fc12b34782ac43c3ec9a025dcce08e74f147eda3"
+        },
+        {
+            "name": "IMAGE_ADDONS_BUILD",
+            "image": "registry.redhat.io/rhel9/buildah@sha256:145738f702164cf0c0eeab58fc12b34782ac43c3ec9a025dcce08e74f147eda3"
+        },
+        {
+            "name": "IMAGE_ADDONS_S2I_BUILD",
+            "image": "registry.redhat.io/rhel9/buildah@sha256:145738f702164cf0c0eeab58fc12b34782ac43c3ec9a025dcce08e74f147eda3"
         },
         {
             "name": "IMAGE_RESULTS_POSTGRES",
-            "image": "registry.redhat.io/rhel9/postgresql-15@sha256:b58a19dab304e1eff71770947867910221511d0ff147bf5eb3a522c4458e40cd"
-        },
-        {
-            "name": "IMAGE_ADDONS_SKOPEO_RESULTS",
-            "image": "registry.redhat.io/rhel9/skopeo@sha256:b73ec96d3dfde4146ee0ea890b3554b78d0a5da18d8d5fe842fd702524f5a2ec"
+            "image": "registry.redhat.io/rhel9/postgresql-15@sha256:765245f7e76b015f7bf99514dcae7f2769ca87ea91f05036a512d9db36e40316"
         },
         {
             "name": "IMAGE_ADDONS_SKOPEO_COPY",
-            "image": "registry.redhat.io/rhel9/skopeo@sha256:b73ec96d3dfde4146ee0ea890b3554b78d0a5da18d8d5fe842fd702524f5a2ec"
+            "image": "registry.redhat.io/rhel9/skopeo@sha256:006d6008ab09bbd430b40f1227df5bc5b387f390c8e64ef257c74b972f45b0d7"
+        },
+        {
+            "name": "IMAGE_ADDONS_SKOPEO_RESULTS",
+            "image": "registry.redhat.io/rhel9/skopeo@sha256:006d6008ab09bbd430b40f1227df5bc5b387f390c8e64ef257c74b972f45b0d7"
+        },
+        {
+            "name": "IMAGE_ADDONS_GEN_ENV_FILE",
+            "image": "registry.redhat.io/source-to-image/source-to-image-rhel9@sha256:798e0e860df8e3ca1ff5f8aa796940d6dbd4b739ccfc35c6f4c9bc046d5f0c12"
         },
         {
             "name": "IMAGE_ADDONS_S2I_GENERATE",
@@ -1163,36 +1163,36 @@
             "image": "registry.redhat.io/source-to-image/source-to-image-rhel9@sha256:798e0e860df8e3ca1ff5f8aa796940d6dbd4b739ccfc35c6f4c9bc046d5f0c12"
         },
         {
-            "name": "IMAGE_ADDONS_GEN_ENV_FILE",
-            "image": "registry.redhat.io/source-to-image/source-to-image-rhel9@sha256:798e0e860df8e3ca1ff5f8aa796940d6dbd4b739ccfc35c6f4c9bc046d5f0c12"
-        },
-        {
             "name": "SHIPWRIGHT_BUILD_STRATEGY_BUILDAH",
-            "image": "registry.redhat.io/ubi10/buildah@sha256:48c76ef9635739ad0c33645c2885ab6aa3036dca5883f475b820ac456d6817b6"
+            "image": "registry.redhat.io/ubi9/buildah@sha256:145738f702164cf0c0eeab58fc12b34782ac43c3ec9a025dcce08e74f147eda3"
         },
         {
             "name": "IMAGE_ADDONS_MAVEN_GOALS",
-            "image": "registry.redhat.io/ubi9/openjdk-17@sha256:a4f760661961168493a79b44b4d2047a7a0b29a5cccd89168cfb469060abb99e"
+            "image": "registry.redhat.io/ubi9/openjdk-17@sha256:7e3b5fc8b042dbb13f06370460ba88320fb0965e149cbf06197d1625316e9d74"
         },
         {
             "name": "IMAGE_ADDONS_PARAM_MAVEN_IMAGE",
-            "image": "registry.redhat.io/ubi9/openjdk-17@sha256:a4f760661961168493a79b44b4d2047a7a0b29a5cccd89168cfb469060abb99e"
-        },
-        {
-            "name": "IMAGE_ADDONS_MVN_SETTINGS",
-            "image": "registry.redhat.io/ubi9/ubi-minimal@sha256:8f9823218c47955ba8bb32eb9840a3c0ee5c95a026f301cc96d041afa9fec411"
-        },
-        {
-            "name": "IMAGE_ADDONS_LOAD_SCRIPTS",
-            "image": "registry.redhat.io/ubi9/ubi-minimal@sha256:8f9823218c47955ba8bb32eb9840a3c0ee5c95a026f301cc96d041afa9fec411"
-        },
-        {
-            "name": "IMAGE_ADDONS_MAVEN_GENERATE",
-            "image": "registry.redhat.io/ubi9/ubi-minimal@sha256:8f9823218c47955ba8bb32eb9840a3c0ee5c95a026f301cc96d041afa9fec411"
+            "image": "registry.redhat.io/ubi9/openjdk-17@sha256:7e3b5fc8b042dbb13f06370460ba88320fb0965e149cbf06197d1625316e9d74"
         },
         {
             "name": "IMAGE_ADDONS_PREPARE",
-            "image": "registry.redhat.io/ubi9/ubi-minimal@sha256:8f9823218c47955ba8bb32eb9840a3c0ee5c95a026f301cc96d041afa9fec411"
+            "image": "registry.redhat.io/ubi9/ubi-minimal@sha256:d529488be6796da23a6957df54c1ba7319372de0b1e35f941626998ccdbcfa2b"
+        },
+        {
+            "name": "IMAGE_ADDONS_MAVEN_GENERATE",
+            "image": "registry.redhat.io/ubi9/ubi-minimal@sha256:d529488be6796da23a6957df54c1ba7319372de0b1e35f941626998ccdbcfa2b"
+        },
+        {
+            "name": "IMAGE_ADDONS_LOAD_SCRIPTS",
+            "image": "registry.redhat.io/ubi9/ubi-minimal@sha256:d529488be6796da23a6957df54c1ba7319372de0b1e35f941626998ccdbcfa2b"
+        },
+        {
+            "name": "IMAGE_ADDONS_MVN_SETTINGS",
+            "image": "registry.redhat.io/ubi9/ubi-minimal@sha256:d529488be6796da23a6957df54c1ba7319372de0b1e35f941626998ccdbcfa2b"
+        },
+        {
+            "name": "SHIPWRIGHT_BUILD_STRATEGY_UBI9",
+            "image": "registry.redhat.io/ubi9@sha256:7e9e550cff08de263c70e4808b5d93d3cc9efd371e23e5ef2700919896696609"
         }
     ]
 }
