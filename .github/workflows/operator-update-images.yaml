@@ -11,13 +11,11 @@ on:
   workflow_dispatch:
     inputs:
       environment:
-        description: 'Select Environment'
+        description: "Select Environment"
         required: true
-        default: 'devel'
+        default: "production"
         type: choice
         options:
-          - devel
-          - staging
           - production
 
 jobs:
@@ -34,7 +32,7 @@ jobs:
       - name: update-image-references
         run: |
           # Update operator's payload and stuff
-          make ENVIRONMENT=${{github.event.inputs.environment}} update-reference  
+          make ENVIRONMENT=${{github.event.inputs.environment}} update-reference
 
       - name: Commit new changes
         run: |
@@ -43,18 +41,18 @@ jobs:
           git config user.name openshift-pipelines-bot
           git config user.email pipelines-extcomm@redhat.com
           git checkout -b ${SOURCE_BRANCH}
-          
+
           git add -f  head .konflux olm
-          
+
           if [[ -z $(git status --porcelain --untracked-files=no) ]]; then
             echo "No change, exiting"
             exit 0
           fi
-          
+
           git commit -F- <<EOF
             [bot:${BASE_BRANCH}] Update  generate Cluster Service Version (CSV)
           EOF
-          
+
           git push -f origin ${SOURCE_BRANCH}
           pr_list=$(gh pr list --base ${BASE_BRANCH} --head ${SOURCE_BRANCH} --json number)
           echo "Waiting for 10s before updating PRs"
