@@ -1075,13 +1075,24 @@ spec:
         - name: CHANNEL
           value: "$(tasks.create-catalog-source.results.channel)"
 
-    # Suite from tests/operator/ filtered to the "networkpolicy" label: verifies
-    # the per-component NetworkPolicies. Namespace-scoped, so it fans out right
-    # after install alongside the component suites.
+    # NetworkPolicy specs mutate cluster-wide TektonConfig and pruner settings.
+    # Run after the component suites and before rbac/addon to avoid races.
     - name: release-tests-networkpolicy
       onError: continue
       runAfter:
-        - install-pipelines-operator
+        - release-tests-pipelines
+        - release-tests-triggers
+        - release-tests-triggers-tls
+        - release-tests-results
+        - release-tests-versions
+        - release-tests-tls
+        - release-tests-ecosystem
+        - release-tests-pac
+        - release-tests-manual-approval
+        - release-tests-chains
+        - release-tests-metrics
+        - release-tests-roles
+        - release-tests-shipwright
       timeout: "20m"
       taskRef:
         resolver: git
