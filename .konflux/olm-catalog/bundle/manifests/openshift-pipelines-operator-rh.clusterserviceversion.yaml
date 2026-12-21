@@ -7,8 +7,8 @@ metadata:
     categories: Developer Tools, Integration & Delivery
     certified: 'false'
     console.openshift.io/plugins: '["pipelines-console-plugin"]'
-    containerImage: registry.redhat.io/openshift-pipelines/pipelines-rhel9-operator@sha256:eecc0d1fb32709da925eeadcd605a4fb2c37126a7d0c76d7537fa54b1ba4c48a
-    createdAt: '2026-12-21T04:38:25Z'
+    containerImage: registry.redhat.io/openshift-pipelines/pipelines-rhel9-operator@sha256:b1e30b55b32e6fe3045d0070542a54ad36ae38994032ce37168f7e596c57ce4c
+    createdAt: '2026-12-21T10:14:26Z'
     description: Red Hat OpenShift Pipelines is a cloud-native CI/CD solution for building pipelines using Tekton concepts which run natively on OpenShift and Kubernetes.
     features.operators.openshift.io/cnf: 'false'
     features.operators.openshift.io/cni: 'false'
@@ -20,7 +20,7 @@ metadata:
     features.operators.openshift.io/token-auth-aws: 'false'
     features.operators.openshift.io/token-auth-azure: 'false'
     features.operators.openshift.io/token-auth-gcp: 'false'
-    olm.skipRange: '>=1.22.0 <1.23.5'
+    olm.skipRange: '>=1.22.0 <1.23.6'
     operators.operatorframework.io/builder: operator-sdk-v1.37.0
     operators.operatorframework.io/internal-objects: '["tektoninstallersets.operator.tekton.dev", "tektonconfigs.operator.tekton.dev","tektonpipelines.operator.tekton.dev","tektontriggers.operator.tekton.dev","tektonaddons.operator.tekton.dev", "tektonhubs.operator.tekton.dev", "tektonresults.operator.tekton.dev", "tektonchains.operator.tekton.dev", "openshiftpipelinesascodes.operator.tekton.dev", "manualapprovalgates.operator.tekton.dev","tektonpruners.operator.tekton.dev","tektonschedulers.operator.tekton.dev","tektonmulticlusterproxyaaes.operator.tekton.dev","syncerservices.operator.tekton.dev","tektondashboards.operator.tekton.dev"]'
     operators.operatorframework.io/project_layout: unknown
@@ -32,7 +32,7 @@ metadata:
     operatorframework.io/arch.arm64: supported
     operatorframework.io/arch.ppc64le: supported
     operatorframework.io/arch.s390x: supported
-  name: openshift-pipelines-operator-rh.v1.23.5
+  name: openshift-pipelines-operator-rh.v1.23.6
   namespace: placeholder
 spec:
   apiservicedefinitions: {}
@@ -424,7 +424,7 @@ spec:
 
     - Tekton Chains: v0.27.9
 
-    - Tekton Hub (tech-preview): v1.24.9
+    - Tekton Hub (tech-preview): v1.24.10
 
     - Tekton Results: v0.19.0
 
@@ -1326,13 +1326,13 @@ spec:
                       - name: OPERATOR_NAME
                         value: redhat-openshift-pipelines-operator
                       - name: IMAGE_PIPELINES_PROXY
-                        value: registry.redhat.io/openshift-pipelines/pipelines-operator-proxy-rhel9@sha256:afae2b5b9fc8a69d43be4ae5ee9cf73db700722b69dbd6d3e0ce47298f2b722c
+                        value: registry.redhat.io/openshift-pipelines/pipelines-operator-proxy-rhel9@sha256:9d9937a13d73730f927baff834a86b2d45942cbd76b98bbdcba818eaf12a1e47
                       - name: IMAGE_JOB_PRUNER_TKN
-                        value: registry.redhat.io/openshift-pipelines/pipelines-cli-tkn-rhel9@sha256:af64623819c2e4be9fc45a7581dabfee5bebe48cd2c0d5b92b9898fecf70e47c
+                        value: registry.redhat.io/openshift-pipelines/pipelines-cli-tkn-rhel9@sha256:2d12381940bf14d4fe624cf98a338d1416c1a045ff7877526cffa310a05a1704
                       - name: METRICS_DOMAIN
                         value: tekton.dev/operator
                       - name: VERSION
-                        value: 1.23.5
+                        value: 1.23.6
                       - name: AUTOINSTALL_COMPONENTS
                         valueFrom:
                           configMapKeyRef:
@@ -1366,51 +1366,51 @@ spec:
                       - name: IMAGE_ADDONS_OC
                         value: image-registry.openshift-image-registry.svc:5000/openshift/cli:latest
                       - name: IMAGE_PIPELINES_TEKTON_PIPELINES_CONTROLLER
-                        value: registry.redhat.io/openshift-pipelines/pipelines-controller-rhel9@sha256:1401da15c6f9064554bbb2ac154944733e27b829397f32caf2b8794ceabdee30
+                        value: registry.redhat.io/openshift-pipelines/pipelines-controller-rhel9@sha256:a9ee15aef1ff25ddbb87fef1312ca01b7046f173a4ac4a04b0664d629e6c5be5
                       - name: IMAGE_PIPELINES_WEBHOOK
-                        value: registry.redhat.io/openshift-pipelines/pipelines-webhook-rhel9@sha256:f0354789cec0c296f9ae0fa172a6fec84c44fafce6d00cd64bf346ae99b5c32d
+                        value: registry.redhat.io/openshift-pipelines/pipelines-webhook-rhel9@sha256:490974115fd8dfd6dd273bd518faa3487b3aeaf444ebe11f6ae07c10146495b9
                       - name: IMAGE_PIPELINES_CONTROLLER
-                        value: registry.redhat.io/openshift-pipelines/pipelines-resolvers-rhel9@sha256:658e1dfdd4d89cb914f393e81448d416696aafaf8b1c8b7b73c00a3b17b2bdae
+                        value: registry.redhat.io/openshift-pipelines/pipelines-resolvers-rhel9@sha256:f7c2abde08e1a5d0a76353be6aea1f0e24d388ab8c7ff36b26b16e5b052d675a
                       - name: IMAGE_PIPELINES_TEKTON_EVENTS_CONTROLLER
                         value: registry.redhat.io/openshift-pipelines/pipelines-events-rhel9@sha256:2523998fc2e1fca20e6ebdb8ceeafe2125162330d804b04933a4e70b195c5599
                       - name: IMAGE_PIPELINES_ARG__ENTRYPOINT_IMAGE
-                        value: registry.redhat.io/openshift-pipelines/pipelines-entrypoint-rhel9@sha256:5ace067372a1b986c76edcf7f708c6593d43140334c05fd36d97dd2eae19a005
+                        value: registry.redhat.io/openshift-pipelines/pipelines-entrypoint-rhel9@sha256:421edbd38370f1e7f797c59a1ea13635b38d08f6278497e55a0eed8c832c5a81
                       - name: IMAGE_PIPELINES_ARG__GIT_IMAGE
-                        value: registry.redhat.io/openshift-pipelines/pipelines-git-init-rhel9@sha256:986686c4acec933d246fd0117c8de35faa624752e7803f9abba90fabfa7a5438
+                        value: registry.redhat.io/openshift-pipelines/pipelines-git-init-rhel9@sha256:dc675dcc9df9a35cbee632b090ea06579a5e29c07acc10a85db402c538c9f72f
                       - name: IMAGE_ADDONS_PARAM_GITINITIMAGE
-                        value: registry.redhat.io/openshift-pipelines/pipelines-git-init-rhel9@sha256:986686c4acec933d246fd0117c8de35faa624752e7803f9abba90fabfa7a5438
+                        value: registry.redhat.io/openshift-pipelines/pipelines-git-init-rhel9@sha256:dc675dcc9df9a35cbee632b090ea06579a5e29c07acc10a85db402c538c9f72f
                       - name: IMAGE_ADDONS_GIT_RUN
-                        value: registry.redhat.io/openshift-pipelines/pipelines-git-init-rhel9@sha256:986686c4acec933d246fd0117c8de35faa624752e7803f9abba90fabfa7a5438
+                        value: registry.redhat.io/openshift-pipelines/pipelines-git-init-rhel9@sha256:dc675dcc9df9a35cbee632b090ea06579a5e29c07acc10a85db402c538c9f72f
                       - name: IMAGE_ADDONS_REPORT
-                        value: registry.redhat.io/openshift-pipelines/pipelines-git-init-rhel9@sha256:986686c4acec933d246fd0117c8de35faa624752e7803f9abba90fabfa7a5438
+                        value: registry.redhat.io/openshift-pipelines/pipelines-git-init-rhel9@sha256:dc675dcc9df9a35cbee632b090ea06579a5e29c07acc10a85db402c538c9f72f
                       - name: IMAGE_ADDONS_GIT_CLONE
-                        value: registry.redhat.io/openshift-pipelines/pipelines-git-init-rhel9@sha256:986686c4acec933d246fd0117c8de35faa624752e7803f9abba90fabfa7a5438
+                        value: registry.redhat.io/openshift-pipelines/pipelines-git-init-rhel9@sha256:dc675dcc9df9a35cbee632b090ea06579a5e29c07acc10a85db402c538c9f72f
                       - name: IMAGE_ADDONS_PREPARE_AND_RUN
-                        value: registry.redhat.io/openshift-pipelines/pipelines-git-init-rhel9@sha256:986686c4acec933d246fd0117c8de35faa624752e7803f9abba90fabfa7a5438
+                        value: registry.redhat.io/openshift-pipelines/pipelines-git-init-rhel9@sha256:dc675dcc9df9a35cbee632b090ea06579a5e29c07acc10a85db402c538c9f72f
                       - name: IMAGE_ADDONS_CACHE_UPLOAD
-                        value: registry.redhat.io/openshift-pipelines/pipelines-cache-rhel9@sha256:7139aea72955b5d44996814f7d30eadb59d4c96408d1dc9183a0a26fe1bce150
+                        value: registry.redhat.io/openshift-pipelines/pipelines-cache-rhel9@sha256:9d44784fdbd78b0ddce329972daba4becf454daa6e7f52a9918727c63b4a89d2
                       - name: IMAGE_ADDONS_CACHE_FETCH
-                        value: registry.redhat.io/openshift-pipelines/pipelines-cache-rhel9@sha256:7139aea72955b5d44996814f7d30eadb59d4c96408d1dc9183a0a26fe1bce150
+                        value: registry.redhat.io/openshift-pipelines/pipelines-cache-rhel9@sha256:9d44784fdbd78b0ddce329972daba4becf454daa6e7f52a9918727c63b4a89d2
                       - name: IMAGE_PIPELINES_ARG__WORKINGDIRINIT_IMAGE
-                        value: registry.redhat.io/openshift-pipelines/pipelines-workingdirinit-rhel9@sha256:cde2bfc9ec582d22481895493b07ab21d6d05ba01474cea6640c7471e1b465e6
+                        value: registry.redhat.io/openshift-pipelines/pipelines-workingdirinit-rhel9@sha256:966d502096de56a3259d660224d671363443615d6ab9b18c7bf59042680f708d
                       - name: IMAGE_PIPELINES_ARG__SIDECARLOGRESULTS_IMAGE
-                        value: registry.redhat.io/openshift-pipelines/pipelines-sidecarlogresults-rhel9@sha256:258b0e5f3df08eb1ba6b6e8e1b8e208f561d6e5d16a03da08b30d18da9953e02
+                        value: registry.redhat.io/openshift-pipelines/pipelines-sidecarlogresults-rhel9@sha256:9b1319142697e4d44ab9ae1528415a84d7d2ba41e04bbb338d162998c4e437e9
                       - name: IMAGE_PIPELINES_ARG__NOP_IMAGE
-                        value: registry.redhat.io/openshift-pipelines/pipelines-nop-rhel9@sha256:c9990d392c8edd71d687a3fe420f1e6babcf1c4d85fdf3ec592e5a04e6c1c71d
+                        value: registry.redhat.io/openshift-pipelines/pipelines-nop-rhel9@sha256:41d686e9a69d2be0ae1262f3f4fc52459a076c366bcbbc8ddb25eafb7265cc7d
                       - name: IMAGE_PIPELINES_ARG__SHELL_IMAGE
-                        value: registry.redhat.io/openshift-pipelines/pipelines-entrypoint-rhel9@sha256:5ace067372a1b986c76edcf7f708c6593d43140334c05fd36d97dd2eae19a005
+                        value: registry.redhat.io/openshift-pipelines/pipelines-entrypoint-rhel9@sha256:421edbd38370f1e7f797c59a1ea13635b38d08f6278497e55a0eed8c832c5a81
                       - name: IMAGE_TRIGGERS_TEKTON_TRIGGERS_CONTROLLER
-                        value: registry.redhat.io/openshift-pipelines/pipelines-triggers-controller-rhel9@sha256:7d88e4ed55fd9ada55207e36bffae90057ffbae25edacaca1d990a6ccc21bc62
+                        value: registry.redhat.io/openshift-pipelines/pipelines-triggers-controller-rhel9@sha256:87145b8199c1bce2ae475d647835a983bb2e681dafa41535430af4c9e252eb0b
                       - name: IMAGE_TRIGGERS_WEBHOOK
-                        value: registry.redhat.io/openshift-pipelines/pipelines-triggers-webhook-rhel9@sha256:2097040c094f8c538b00ee724d383d67cb3fa5447b319addd1dbab122aacfc78
+                        value: registry.redhat.io/openshift-pipelines/pipelines-triggers-webhook-rhel9@sha256:61b0685f0abbbf76ced2f25eb9a59066076250eb746cc3089a5cb3e20dd1f8eb
                       - name: IMAGE_TRIGGERS_TEKTON_TRIGGERS_CORE_INTERCEPTORS
-                        value: registry.redhat.io/openshift-pipelines/pipelines-triggers-core-interceptors-rhel9@sha256:07a56e029732b1d6027e11c76b34da9ba06c19c266755eafb6cf4df34aff300b
+                        value: registry.redhat.io/openshift-pipelines/pipelines-triggers-core-interceptors-rhel9@sha256:aae08574d459095f08f38324e9d2b4c2b8c7fef602ce3f61fd270f90d671ac57
                       - name: IMAGE_TRIGGERS_ARG__EL_IMAGE
-                        value: registry.redhat.io/openshift-pipelines/pipelines-triggers-eventlistenersink-rhel9@sha256:0a3439a243e5ae3114ed5091eb8495726b7f59b91f89204c675d7f78c9ebca23
+                        value: registry.redhat.io/openshift-pipelines/pipelines-triggers-eventlistenersink-rhel9@sha256:80facbcd55aa3d5318de016dda0fbe530b4fa69e02bcd17450ad09e93a468713
                       - name: IMAGE_ADDONS_KN
                         value: registry.redhat.io/openshift-serverless-1/kn-client-kn-rhel9@sha256:4cff5deb06372ee82a4bac9ce52ac89c3c23c59a312b17567932f250882893ea
                       - name: IMAGE_ADDONS_OPC
-                        value: registry.redhat.io/openshift-pipelines/pipelines-opc-rhel9@sha256:21ac8fb5c9a7aaa7c175b411e7c473c246ea3e22d6e8b3b2d32d77253f968c8f
+                        value: registry.redhat.io/openshift-pipelines/pipelines-opc-rhel9@sha256:96844308409c43c8e54b8f67ee9c017b76798e6b18c8fd2f884d3e207fc51583
                       - name: IMAGE_ADDONS_SKOPEO_RESULTS
                         value: registry.redhat.io/rhel9/skopeo@sha256:a43e6c751a308c2b66231f6b98639fd800619b0de53b13b93c4ce344431e771a
                       - name: IMAGE_ADDONS_BUILD
@@ -1426,53 +1426,53 @@ spec:
                       - name: IMAGE_ADDONS_PREPARE
                         value: registry.redhat.io/ubi9/ubi-minimal@sha256:1d62b1883cb801db5602de69e125bc565651709dd454556f13a722b731445820
                       - name: IMAGE_ADDONS_PARAM_TKN_IMAGE
-                        value: registry.redhat.io/openshift-pipelines/pipelines-cli-tkn-rhel9@sha256:af64623819c2e4be9fc45a7581dabfee5bebe48cd2c0d5b92b9898fecf70e47c
+                        value: registry.redhat.io/openshift-pipelines/pipelines-cli-tkn-rhel9@sha256:2d12381940bf14d4fe624cf98a338d1416c1a045ff7877526cffa310a05a1704
                       - name: IMAGE_ADDONS_TKN
-                        value: registry.redhat.io/openshift-pipelines/pipelines-cli-tkn-rhel9@sha256:af64623819c2e4be9fc45a7581dabfee5bebe48cd2c0d5b92b9898fecf70e47c
+                        value: registry.redhat.io/openshift-pipelines/pipelines-cli-tkn-rhel9@sha256:2d12381940bf14d4fe624cf98a338d1416c1a045ff7877526cffa310a05a1704
                       - name: IMAGE_ADDONS_TKN_CLI_SERVE
                         value: registry.redhat.io/openshift-pipelines/pipelines-serve-tkn-cli-rhel9@sha256:760ecff4c79d71ed4bfd732ebcb3e5f192a4ec10118874d7d3ab0da66cc3d87a
                       - name: IMAGE_ADDONS_TKN_CLI_SERVE_INIT_CONFIG
                         value: registry.redhat.io/openshift-pipelines/pipelines-serve-tkn-cli-rhel9@sha256:760ecff4c79d71ed4bfd732ebcb3e5f192a4ec10118874d7d3ab0da66cc3d87a
                       - name: IMAGE_CHAINS_TEKTON_CHAINS_CONTROLLER
-                        value: registry.redhat.io/openshift-pipelines/pipelines-chains-controller-rhel9@sha256:6a036e250782acdaca7cc6e9f15e504ef0493927d84a2a68e77cff24e02b0e77
+                        value: registry.redhat.io/openshift-pipelines/pipelines-chains-controller-rhel9@sha256:f1a48ca89c0088fe07650a7d341e3f903a39507eb5fc15dde5dd3c053874f97f
                       - name: IMAGE_RESULTS_POSTGRES
                         value: registry.redhat.io/rhel9/postgresql-15@sha256:9953c60419c1ae59b36c322350a74c879f3979c5410406acd4e6625dc3fc9726
                       - name: IMAGE_HUB_TEKTON_HUB_DB_MIGRATION
-                        value: registry.redhat.io/openshift-pipelines/pipelines-hub-db-migration-rhel9@sha256:7b0a20e41d48419d6476c84012bdd4af74ecf2964d2dca6270af00bbaf1101f9
+                        value: registry.redhat.io/openshift-pipelines/pipelines-hub-db-migration-rhel9@sha256:bca60e3d6b04f84bc9637e52fea08fda79b1421eaf6d928e85af3fa0bcc8e94a
                       - name: IMAGE_HUB_TEKTON_HUB_API
-                        value: registry.redhat.io/openshift-pipelines/pipelines-hub-api-rhel9@sha256:a2719732a6f77152a7de00cb806bf43379ebb65e825b6ae25cab1a8a5555ea49
+                        value: registry.redhat.io/openshift-pipelines/pipelines-hub-api-rhel9@sha256:0d732161acfb98df5d0196163787e9a47301130dfe836f8a723cb03f8485ef27
                       - name: IMAGE_HUB_TEKTON_HUB_UI
-                        value: registry.redhat.io/openshift-pipelines/pipelines-hub-ui-rhel9@sha256:f579a5cb3b058ef8c8eea367f5e4928dc0b2e7d2ee84b5a4c94b462daafa4564
+                        value: registry.redhat.io/openshift-pipelines/pipelines-hub-ui-rhel9@sha256:7b5dc979874ac0b948f87fe30fcd55613e81a6b68650be814dd456cc13b4cf85
                       - name: IMAGE_MAG_TEKTON_TASKGROUP_CONTROLLER
-                        value: registry.redhat.io/openshift-pipelines/pipelines-manual-approval-gate-controller-rhel9@sha256:cd78acef2823fc8ac287d9948400f5155f8525900a9d0b2c0c8183bddadd2c20
+                        value: registry.redhat.io/openshift-pipelines/pipelines-manual-approval-gate-controller-rhel9@sha256:354a8d1fad4168f2aaea0f1d71c8f70faf7b19d1f990a48d91c11a984bc2def1
                       - name: IMAGE_MAG_MANUAL_APPROVAL
-                        value: registry.redhat.io/openshift-pipelines/pipelines-manual-approval-gate-webhook-rhel9@sha256:aa7ba9df3b8e572700c4d55f970f5b26a8cc42b4c419efb92da0af2c0d50f2e9
+                        value: registry.redhat.io/openshift-pipelines/pipelines-manual-approval-gate-webhook-rhel9@sha256:a290f7680ca3eadd7e76addcf799eacff8a91ff61f255d83fe812edd6c6acf7d
                       - name: IMAGE_PRUNER_CONTROLLER
-                        value: registry.redhat.io/openshift-pipelines/pipelines-pruner-controller-rhel9@sha256:f64d037be888dbcf6047702d0f9a3dc1c3ae3e03130a619cf8ae22ef6cd40581
+                        value: registry.redhat.io/openshift-pipelines/pipelines-pruner-controller-rhel9@sha256:508651dc0c7eab9b97cc3cec7a7a0da02c0a36d1bb90067f8323f17e98283390
                       - name: IMAGE_SCHEDULER_MANAGER
-                        value: registry.redhat.io/openshift-pipelines/pipelines-scheduler-rhel9@sha256:b31c96f94d50b9f156949c881a8e7bc79f98980687b1246514d8c03e18bc588c
+                        value: registry.redhat.io/openshift-pipelines/pipelines-scheduler-rhel9@sha256:7e08132e9cf81a5fc982285a5b3ac4b454d71a7b7e940ee043bcd306ce549830
                       - name: IMAGE_SCHEDULER_WEBHOOK
-                        value: registry.redhat.io/openshift-pipelines/pipelines-scheduler-rhel9@sha256:b31c96f94d50b9f156949c881a8e7bc79f98980687b1246514d8c03e18bc588c
+                        value: registry.redhat.io/openshift-pipelines/pipelines-scheduler-rhel9@sha256:7e08132e9cf81a5fc982285a5b3ac4b454d71a7b7e940ee043bcd306ce549830
                       - name: IMAGE_MULTICLUSTERPROXYAAE_PROXY_AAE
                         value: registry.redhat.io/openshift-pipelines/pipelines-multicluster-proxy-aae-rhel9@sha256:5e1f8068bf07ce48a56940691bc3046c9dd3e6fa36461f7a2319b6ab31ebc235
                       - name: IMAGE_SYNCER_SERVICE_WORKLOAD_CONTROLLER
-                        value: registry.redhat.io/openshift-pipelines/pipelines-syncer-service-rhel9@sha256:c7fe6ff95be630bcdb11db4267c6ffc2597787c4152ee6cef38652e26320ba22
+                        value: registry.redhat.io/openshift-pipelines/pipelines-syncer-service-rhel9@sha256:8e8911ad46efe9ea87e55772e5b9d72be361be46fddc420fddf506a5566883dd
                       - name: IMAGE_PRUNER_WEBHOOK
-                        value: registry.redhat.io/openshift-pipelines/pipelines-pruner-webhook-rhel9@sha256:cebd4184982b4f1f29df2c26d6f5520423e00d6ba7316e76852dd6aca923f974
+                        value: registry.redhat.io/openshift-pipelines/pipelines-pruner-webhook-rhel9@sha256:1115827c9cbe10093628e6de1a9be718a9e1c9ead9f71e1657d1b9a206815d09
                       - name: IMAGE_PAC_PAC_CONTROLLER
-                        value: registry.redhat.io/openshift-pipelines/pipelines-pipelines-as-code-controller-rhel9@sha256:21f5501f6d8bfa1168b70e4b607697070269b8c78f2f03ea0d0ff4849ec86146
+                        value: registry.redhat.io/openshift-pipelines/pipelines-pipelines-as-code-controller-rhel9@sha256:324b6c4674d948b7cce9e5c92018613c5bae636caf6269b8a05d5c5f440e2e5c
                       - name: IMAGE_PAC_PAC_WEBHOOK
-                        value: registry.redhat.io/openshift-pipelines/pipelines-pipelines-as-code-webhook-rhel9@sha256:8d8591f402cd44c5a75d9664450083a3ab78cb38e89211a50dbb3bb5d6bef659
+                        value: registry.redhat.io/openshift-pipelines/pipelines-pipelines-as-code-webhook-rhel9@sha256:7155eb01c501aadd32e500f6667212c1fca86a4b413d4f10c1744763d2903821
                       - name: IMAGE_PAC_PAC_WATCHER
-                        value: registry.redhat.io/openshift-pipelines/pipelines-pipelines-as-code-watcher-rhel9@sha256:232796857f02b6ad365440dde1730c68479b99e0b7171b569110e0fcdd6bd3d0
+                        value: registry.redhat.io/openshift-pipelines/pipelines-pipelines-as-code-watcher-rhel9@sha256:4906c958e11af1f004d9710a3e47b3ad28047a2fbbe5b79ce39806282b620607
                       - name: IMAGE_PAC_PAC_CLI
-                        value: registry.redhat.io/openshift-pipelines/pipelines-pipelines-as-code-cli-rhel9@sha256:9e49c27100529ab772519278f185bb3aaf8fd4f2124eae57ea7d0f3037e6f95c
+                        value: registry.redhat.io/openshift-pipelines/pipelines-pipelines-as-code-cli-rhel9@sha256:9029e3120989df5091c49c749e16a529dfd29c5d2bd46850a19b6fcf2ee51dc7
                       - name: IMAGE_RESULTS_WATCHER
-                        value: registry.redhat.io/openshift-pipelines/pipelines-results-watcher-rhel9@sha256:818575e8bdd5ccd6eae3f5be7faa6a0a1143c31021c82b33b50efcb2ec96af70
+                        value: registry.redhat.io/openshift-pipelines/pipelines-results-watcher-rhel9@sha256:050068ebcaecc011b01c6a72ea2d0158398b96ed4f7aea581cdaf853bdf69ec9
                       - name: IMAGE_RESULTS_API
-                        value: registry.redhat.io/openshift-pipelines/pipelines-results-api-rhel9@sha256:06d250c62d3e77fa9b8275c00f742a9b79136dc76b1702478752de3b2168d5bb
+                        value: registry.redhat.io/openshift-pipelines/pipelines-results-api-rhel9@sha256:2837ea083f14418db824de212cbdf25f2077cb90b08b9a4cf05a3e1ef3bccd10
                       - name: IMAGE_RESULTS_RETENTION_POLICY_AGENT
-                        value: registry.redhat.io/openshift-pipelines/pipelines-results-retention-policy-agent-rhel9@sha256:1ffec976701ffa95791055ed4b99835d5faced979368358a390574d8413c85ac
+                        value: registry.redhat.io/openshift-pipelines/pipelines-results-retention-policy-agent-rhel9@sha256:a1998b7d79cfbea2841442a0efd01059728c37327e2a0ef25e3103e8c14289b7
                       - name: IMAGE_ADDONS_MAVEN_GOALS
                         value: registry.redhat.io/ubi9/openjdk-17@sha256:7e3b5fc8b042dbb13f06370460ba88320fb0965e149cbf06197d1625316e9d74
                       - name: IMAGE_PIPELINES_CONSOLE_PLUGIN
@@ -1512,7 +1512,7 @@ spec:
                       - name: PROFILING_PORT
                         value: '9009'
                       - name: VERSION
-                        value: 1.23.5
+                        value: 1.23.6
                       - name: METRICS_DOMAIN
                         value: tekton.dev/operator
                       - name: CONFIG_LEADERELECTION_NAME
@@ -1574,7 +1574,7 @@ spec:
                         value: tekton.dev/operator
                       - name: PLATFORM
                         value: openshift
-                    image: registry.redhat.io/openshift-pipelines/pipelines-operator-webhook-rhel9@sha256:4cb158afa19290a03a8a8bb231453296161b88ed16c45e3bfad5cff1a4c7136e
+                    image: registry.redhat.io/openshift-pipelines/pipelines-operator-webhook-rhel9@sha256:8fd6a77c012d50789a6020baa5b3b931ffe2131bfdfa17714583eb39b43a3565
                     name: tekton-operator-webhook
                     ports:
                       - containerPort: 8443
@@ -1627,55 +1627,55 @@ spec:
       name: OPENSHIFT_PIPELINES_OPERATOR_LIFECYCLE
     - image: registry.redhat.io/openshift-pipelines/pipelines-rhel9-operator@sha256:eecc0d1fb32709da925eeadcd605a4fb2c37126a7d0c76d7537fa54b1ba4c48a
       name: OPENSHIFT_PIPELINES_OPERATOR_CLUSTER_OPERATIONS
-    - image: registry.redhat.io/openshift-pipelines/pipelines-operator-proxy-rhel9@sha256:afae2b5b9fc8a69d43be4ae5ee9cf73db700722b69dbd6d3e0ce47298f2b722c
+    - image: registry.redhat.io/openshift-pipelines/pipelines-operator-proxy-rhel9@sha256:9d9937a13d73730f927baff834a86b2d45942cbd76b98bbdcba818eaf12a1e47
       name: IMAGE_PIPELINES_PROXY
-    - image: registry.redhat.io/openshift-pipelines/pipelines-controller-rhel9@sha256:1401da15c6f9064554bbb2ac154944733e27b829397f32caf2b8794ceabdee30
+    - image: registry.redhat.io/openshift-pipelines/pipelines-controller-rhel9@sha256:a9ee15aef1ff25ddbb87fef1312ca01b7046f173a4ac4a04b0664d629e6c5be5
       name: IMAGE_PIPELINES_TEKTON_PIPELINES_CONTROLLER
-    - image: registry.redhat.io/openshift-pipelines/pipelines-webhook-rhel9@sha256:f0354789cec0c296f9ae0fa172a6fec84c44fafce6d00cd64bf346ae99b5c32d
+    - image: registry.redhat.io/openshift-pipelines/pipelines-webhook-rhel9@sha256:490974115fd8dfd6dd273bd518faa3487b3aeaf444ebe11f6ae07c10146495b9
       name: IMAGE_PIPELINES_WEBHOOK
-    - image: registry.redhat.io/openshift-pipelines/pipelines-resolvers-rhel9@sha256:658e1dfdd4d89cb914f393e81448d416696aafaf8b1c8b7b73c00a3b17b2bdae
+    - image: registry.redhat.io/openshift-pipelines/pipelines-resolvers-rhel9@sha256:f7c2abde08e1a5d0a76353be6aea1f0e24d388ab8c7ff36b26b16e5b052d675a
       name: IMAGE_PIPELINES_CONTROLLER
     - image: registry.redhat.io/openshift-pipelines/pipelines-events-rhel9@sha256:2523998fc2e1fca20e6ebdb8ceeafe2125162330d804b04933a4e70b195c5599
       name: IMAGE_PIPELINES_TEKTON_EVENTS_CONTROLLER
-    - image: registry.redhat.io/openshift-pipelines/pipelines-entrypoint-rhel9@sha256:5ace067372a1b986c76edcf7f708c6593d43140334c05fd36d97dd2eae19a005
+    - image: registry.redhat.io/openshift-pipelines/pipelines-entrypoint-rhel9@sha256:421edbd38370f1e7f797c59a1ea13635b38d08f6278497e55a0eed8c832c5a81
       name: IMAGE_PIPELINES_ARG__ENTRYPOINT_IMAGE
-    - image: registry.redhat.io/openshift-pipelines/pipelines-git-init-rhel9@sha256:986686c4acec933d246fd0117c8de35faa624752e7803f9abba90fabfa7a5438
+    - image: registry.redhat.io/openshift-pipelines/pipelines-git-init-rhel9@sha256:dc675dcc9df9a35cbee632b090ea06579a5e29c07acc10a85db402c538c9f72f
       name: IMAGE_PIPELINES_ARG__GIT_IMAGE
-    - image: registry.redhat.io/openshift-pipelines/pipelines-git-init-rhel9@sha256:986686c4acec933d246fd0117c8de35faa624752e7803f9abba90fabfa7a5438
+    - image: registry.redhat.io/openshift-pipelines/pipelines-git-init-rhel9@sha256:dc675dcc9df9a35cbee632b090ea06579a5e29c07acc10a85db402c538c9f72f
       name: IMAGE_ADDONS_PARAM_GITINITIMAGE
-    - image: registry.redhat.io/openshift-pipelines/pipelines-git-init-rhel9@sha256:986686c4acec933d246fd0117c8de35faa624752e7803f9abba90fabfa7a5438
+    - image: registry.redhat.io/openshift-pipelines/pipelines-git-init-rhel9@sha256:dc675dcc9df9a35cbee632b090ea06579a5e29c07acc10a85db402c538c9f72f
       name: IMAGE_ADDONS_GIT_RUN
-    - image: registry.redhat.io/openshift-pipelines/pipelines-git-init-rhel9@sha256:986686c4acec933d246fd0117c8de35faa624752e7803f9abba90fabfa7a5438
+    - image: registry.redhat.io/openshift-pipelines/pipelines-git-init-rhel9@sha256:dc675dcc9df9a35cbee632b090ea06579a5e29c07acc10a85db402c538c9f72f
       name: IMAGE_ADDONS_REPORT
-    - image: registry.redhat.io/openshift-pipelines/pipelines-git-init-rhel9@sha256:986686c4acec933d246fd0117c8de35faa624752e7803f9abba90fabfa7a5438
+    - image: registry.redhat.io/openshift-pipelines/pipelines-git-init-rhel9@sha256:dc675dcc9df9a35cbee632b090ea06579a5e29c07acc10a85db402c538c9f72f
       name: IMAGE_ADDONS_GIT_CLONE
-    - image: registry.redhat.io/openshift-pipelines/pipelines-git-init-rhel9@sha256:986686c4acec933d246fd0117c8de35faa624752e7803f9abba90fabfa7a5438
+    - image: registry.redhat.io/openshift-pipelines/pipelines-git-init-rhel9@sha256:dc675dcc9df9a35cbee632b090ea06579a5e29c07acc10a85db402c538c9f72f
       name: IMAGE_ADDONS_PREPARE_AND_RUN
-    - image: registry.redhat.io/openshift-pipelines/pipelines-cache-rhel9@sha256:7139aea72955b5d44996814f7d30eadb59d4c96408d1dc9183a0a26fe1bce150
+    - image: registry.redhat.io/openshift-pipelines/pipelines-cache-rhel9@sha256:9d44784fdbd78b0ddce329972daba4becf454daa6e7f52a9918727c63b4a89d2
       name: IMAGE_ADDONS_CACHE_UPLOAD
-    - image: registry.redhat.io/openshift-pipelines/pipelines-cache-rhel9@sha256:7139aea72955b5d44996814f7d30eadb59d4c96408d1dc9183a0a26fe1bce150
+    - image: registry.redhat.io/openshift-pipelines/pipelines-cache-rhel9@sha256:9d44784fdbd78b0ddce329972daba4becf454daa6e7f52a9918727c63b4a89d2
       name: IMAGE_ADDONS_CACHE_FETCH
-    - image: registry.redhat.io/openshift-pipelines/pipelines-workingdirinit-rhel9@sha256:cde2bfc9ec582d22481895493b07ab21d6d05ba01474cea6640c7471e1b465e6
+    - image: registry.redhat.io/openshift-pipelines/pipelines-workingdirinit-rhel9@sha256:966d502096de56a3259d660224d671363443615d6ab9b18c7bf59042680f708d
       name: IMAGE_PIPELINES_ARG__WORKINGDIRINIT_IMAGE
-    - image: registry.redhat.io/openshift-pipelines/pipelines-sidecarlogresults-rhel9@sha256:258b0e5f3df08eb1ba6b6e8e1b8e208f561d6e5d16a03da08b30d18da9953e02
+    - image: registry.redhat.io/openshift-pipelines/pipelines-sidecarlogresults-rhel9@sha256:9b1319142697e4d44ab9ae1528415a84d7d2ba41e04bbb338d162998c4e437e9
       name: IMAGE_PIPELINES_ARG__SIDECARLOGRESULTS_IMAGE
-    - image: registry.redhat.io/openshift-pipelines/pipelines-nop-rhel9@sha256:c9990d392c8edd71d687a3fe420f1e6babcf1c4d85fdf3ec592e5a04e6c1c71d
+    - image: registry.redhat.io/openshift-pipelines/pipelines-nop-rhel9@sha256:41d686e9a69d2be0ae1262f3f4fc52459a076c366bcbbc8ddb25eafb7265cc7d
       name: IMAGE_PIPELINES_ARG__NOP_IMAGE
-    - image: registry.redhat.io/openshift-pipelines/pipelines-entrypoint-rhel9@sha256:5ace067372a1b986c76edcf7f708c6593d43140334c05fd36d97dd2eae19a005
+    - image: registry.redhat.io/openshift-pipelines/pipelines-entrypoint-rhel9@sha256:421edbd38370f1e7f797c59a1ea13635b38d08f6278497e55a0eed8c832c5a81
       name: IMAGE_PIPELINES_ARG__SHELL_IMAGE
-    - image: registry.redhat.io/openshift-pipelines/pipelines-triggers-controller-rhel9@sha256:7d88e4ed55fd9ada55207e36bffae90057ffbae25edacaca1d990a6ccc21bc62
+    - image: registry.redhat.io/openshift-pipelines/pipelines-triggers-controller-rhel9@sha256:87145b8199c1bce2ae475d647835a983bb2e681dafa41535430af4c9e252eb0b
       name: IMAGE_TRIGGERS_TEKTON_TRIGGERS_CONTROLLER
-    - image: registry.redhat.io/openshift-pipelines/pipelines-triggers-webhook-rhel9@sha256:2097040c094f8c538b00ee724d383d67cb3fa5447b319addd1dbab122aacfc78
+    - image: registry.redhat.io/openshift-pipelines/pipelines-triggers-webhook-rhel9@sha256:61b0685f0abbbf76ced2f25eb9a59066076250eb746cc3089a5cb3e20dd1f8eb
       name: IMAGE_TRIGGERS_WEBHOOK
-    - image: registry.redhat.io/openshift-pipelines/pipelines-triggers-core-interceptors-rhel9@sha256:07a56e029732b1d6027e11c76b34da9ba06c19c266755eafb6cf4df34aff300b
+    - image: registry.redhat.io/openshift-pipelines/pipelines-triggers-core-interceptors-rhel9@sha256:aae08574d459095f08f38324e9d2b4c2b8c7fef602ce3f61fd270f90d671ac57
       name: IMAGE_TRIGGERS_TEKTON_TRIGGERS_CORE_INTERCEPTORS
-    - image: registry.redhat.io/openshift-pipelines/pipelines-triggers-eventlistenersink-rhel9@sha256:0a3439a243e5ae3114ed5091eb8495726b7f59b91f89204c675d7f78c9ebca23
+    - image: registry.redhat.io/openshift-pipelines/pipelines-triggers-eventlistenersink-rhel9@sha256:80facbcd55aa3d5318de016dda0fbe530b4fa69e02bcd17450ad09e93a468713
       name: IMAGE_TRIGGERS_ARG__EL_IMAGE
     - image: registry.redhat.io/openshift-serverless-1/kn-client-kn-rhel9@sha256:4cff5deb06372ee82a4bac9ce52ac89c3c23c59a312b17567932f250882893ea
       name: IMAGE_ADDONS_PARAM_KN_IMAGE
     - image: registry.redhat.io/openshift-serverless-1/kn-client-kn-rhel9@sha256:4cff5deb06372ee82a4bac9ce52ac89c3c23c59a312b17567932f250882893ea
       name: IMAGE_ADDONS_KN
-    - image: registry.redhat.io/openshift-pipelines/pipelines-opc-rhel9@sha256:21ac8fb5c9a7aaa7c175b411e7c473c246ea3e22d6e8b3b2d32d77253f968c8f
+    - image: registry.redhat.io/openshift-pipelines/pipelines-opc-rhel9@sha256:96844308409c43c8e54b8f67ee9c017b76798e6b18c8fd2f884d3e207fc51583
       name: IMAGE_ADDONS_OPC
     - image: registry.redhat.io/rhel9/skopeo@sha256:a43e6c751a308c2b66231f6b98639fd800619b0de53b13b93c4ce344431e771a
       name: IMAGE_ADDONS_SKOPEO_COPY
@@ -1701,59 +1701,59 @@ spec:
       name: IMAGE_ADDONS_MAVEN_GENERATE
     - image: registry.redhat.io/ubi9/ubi-minimal@sha256:1d62b1883cb801db5602de69e125bc565651709dd454556f13a722b731445820
       name: IMAGE_ADDONS_PREPARE
-    - image: registry.redhat.io/openshift-pipelines/pipelines-cli-tkn-rhel9@sha256:af64623819c2e4be9fc45a7581dabfee5bebe48cd2c0d5b92b9898fecf70e47c
+    - image: registry.redhat.io/openshift-pipelines/pipelines-cli-tkn-rhel9@sha256:2d12381940bf14d4fe624cf98a338d1416c1a045ff7877526cffa310a05a1704
       name: IMAGE_JOB_PRUNER_TKN
-    - image: registry.redhat.io/openshift-pipelines/pipelines-cli-tkn-rhel9@sha256:af64623819c2e4be9fc45a7581dabfee5bebe48cd2c0d5b92b9898fecf70e47c
+    - image: registry.redhat.io/openshift-pipelines/pipelines-cli-tkn-rhel9@sha256:2d12381940bf14d4fe624cf98a338d1416c1a045ff7877526cffa310a05a1704
       name: IMAGE_ADDONS_PARAM_TKN_IMAGE
-    - image: registry.redhat.io/openshift-pipelines/pipelines-cli-tkn-rhel9@sha256:af64623819c2e4be9fc45a7581dabfee5bebe48cd2c0d5b92b9898fecf70e47c
+    - image: registry.redhat.io/openshift-pipelines/pipelines-cli-tkn-rhel9@sha256:2d12381940bf14d4fe624cf98a338d1416c1a045ff7877526cffa310a05a1704
       name: IMAGE_ADDONS_TKN
     - image: registry.redhat.io/openshift-pipelines/pipelines-serve-tkn-cli-rhel9@sha256:760ecff4c79d71ed4bfd732ebcb3e5f192a4ec10118874d7d3ab0da66cc3d87a
       name: IMAGE_ADDONS_TKN_CLI_SERVE
     - image: registry.redhat.io/openshift-pipelines/pipelines-serve-tkn-cli-rhel9@sha256:760ecff4c79d71ed4bfd732ebcb3e5f192a4ec10118874d7d3ab0da66cc3d87a
       name: IMAGE_ADDONS_TKN_CLI_SERVE_INIT_CONFIG
-    - image: registry.redhat.io/openshift-pipelines/pipelines-operator-webhook-rhel9@sha256:4cb158afa19290a03a8a8bb231453296161b88ed16c45e3bfad5cff1a4c7136e
+    - image: registry.redhat.io/openshift-pipelines/pipelines-operator-webhook-rhel9@sha256:8fd6a77c012d50789a6020baa5b3b931ffe2131bfdfa17714583eb39b43a3565
       name: TEKTON_OPERATOR_WEBHOOK
-    - image: registry.redhat.io/openshift-pipelines/pipelines-chains-controller-rhel9@sha256:6a036e250782acdaca7cc6e9f15e504ef0493927d84a2a68e77cff24e02b0e77
+    - image: registry.redhat.io/openshift-pipelines/pipelines-chains-controller-rhel9@sha256:f1a48ca89c0088fe07650a7d341e3f903a39507eb5fc15dde5dd3c053874f97f
       name: IMAGE_CHAINS_TEKTON_CHAINS_CONTROLLER
     - image: registry.redhat.io/rhel9/postgresql-15@sha256:9953c60419c1ae59b36c322350a74c879f3979c5410406acd4e6625dc3fc9726
       name: IMAGE_HUB_TEKTON_HUB_DB
     - image: registry.redhat.io/rhel9/postgresql-15@sha256:9953c60419c1ae59b36c322350a74c879f3979c5410406acd4e6625dc3fc9726
       name: IMAGE_RESULTS_POSTGRES
-    - image: registry.redhat.io/openshift-pipelines/pipelines-hub-db-migration-rhel9@sha256:7b0a20e41d48419d6476c84012bdd4af74ecf2964d2dca6270af00bbaf1101f9
+    - image: registry.redhat.io/openshift-pipelines/pipelines-hub-db-migration-rhel9@sha256:bca60e3d6b04f84bc9637e52fea08fda79b1421eaf6d928e85af3fa0bcc8e94a
       name: IMAGE_HUB_TEKTON_HUB_DB_MIGRATION
-    - image: registry.redhat.io/openshift-pipelines/pipelines-hub-api-rhel9@sha256:a2719732a6f77152a7de00cb806bf43379ebb65e825b6ae25cab1a8a5555ea49
+    - image: registry.redhat.io/openshift-pipelines/pipelines-hub-api-rhel9@sha256:0d732161acfb98df5d0196163787e9a47301130dfe836f8a723cb03f8485ef27
       name: IMAGE_HUB_TEKTON_HUB_API
-    - image: registry.redhat.io/openshift-pipelines/pipelines-hub-ui-rhel9@sha256:f579a5cb3b058ef8c8eea367f5e4928dc0b2e7d2ee84b5a4c94b462daafa4564
+    - image: registry.redhat.io/openshift-pipelines/pipelines-hub-ui-rhel9@sha256:7b5dc979874ac0b948f87fe30fcd55613e81a6b68650be814dd456cc13b4cf85
       name: IMAGE_HUB_TEKTON_HUB_UI
-    - image: registry.redhat.io/openshift-pipelines/pipelines-manual-approval-gate-controller-rhel9@sha256:cd78acef2823fc8ac287d9948400f5155f8525900a9d0b2c0c8183bddadd2c20
+    - image: registry.redhat.io/openshift-pipelines/pipelines-manual-approval-gate-controller-rhel9@sha256:354a8d1fad4168f2aaea0f1d71c8f70faf7b19d1f990a48d91c11a984bc2def1
       name: IMAGE_MAG_TEKTON_TASKGROUP_CONTROLLER
-    - image: registry.redhat.io/openshift-pipelines/pipelines-manual-approval-gate-webhook-rhel9@sha256:aa7ba9df3b8e572700c4d55f970f5b26a8cc42b4c419efb92da0af2c0d50f2e9
+    - image: registry.redhat.io/openshift-pipelines/pipelines-manual-approval-gate-webhook-rhel9@sha256:a290f7680ca3eadd7e76addcf799eacff8a91ff61f255d83fe812edd6c6acf7d
       name: IMAGE_MAG_MANUAL_APPROVAL
-    - image: registry.redhat.io/openshift-pipelines/pipelines-pruner-controller-rhel9@sha256:f64d037be888dbcf6047702d0f9a3dc1c3ae3e03130a619cf8ae22ef6cd40581
+    - image: registry.redhat.io/openshift-pipelines/pipelines-pruner-controller-rhel9@sha256:508651dc0c7eab9b97cc3cec7a7a0da02c0a36d1bb90067f8323f17e98283390
       name: IMAGE_PRUNER_CONTROLLER
-    - image: registry.redhat.io/openshift-pipelines/pipelines-scheduler-rhel9@sha256:b31c96f94d50b9f156949c881a8e7bc79f98980687b1246514d8c03e18bc588c
+    - image: registry.redhat.io/openshift-pipelines/pipelines-scheduler-rhel9@sha256:7e08132e9cf81a5fc982285a5b3ac4b454d71a7b7e940ee043bcd306ce549830
       name: IMAGE_SCHEDULER_MANAGER
-    - image: registry.redhat.io/openshift-pipelines/pipelines-scheduler-rhel9@sha256:b31c96f94d50b9f156949c881a8e7bc79f98980687b1246514d8c03e18bc588c
+    - image: registry.redhat.io/openshift-pipelines/pipelines-scheduler-rhel9@sha256:7e08132e9cf81a5fc982285a5b3ac4b454d71a7b7e940ee043bcd306ce549830
       name: IMAGE_SCHEDULER_WEBHOOK
     - image: registry.redhat.io/openshift-pipelines/pipelines-multicluster-proxy-aae-rhel9@sha256:5e1f8068bf07ce48a56940691bc3046c9dd3e6fa36461f7a2319b6ab31ebc235
       name: IMAGE_MULTICLUSTERPROXYAAE_PROXY_AAE
-    - image: registry.redhat.io/openshift-pipelines/pipelines-syncer-service-rhel9@sha256:c7fe6ff95be630bcdb11db4267c6ffc2597787c4152ee6cef38652e26320ba22
+    - image: registry.redhat.io/openshift-pipelines/pipelines-syncer-service-rhel9@sha256:8e8911ad46efe9ea87e55772e5b9d72be361be46fddc420fddf506a5566883dd
       name: IMAGE_SYNCER_SERVICE_WORKLOAD_CONTROLLER
-    - image: registry.redhat.io/openshift-pipelines/pipelines-pruner-webhook-rhel9@sha256:cebd4184982b4f1f29df2c26d6f5520423e00d6ba7316e76852dd6aca923f974
+    - image: registry.redhat.io/openshift-pipelines/pipelines-pruner-webhook-rhel9@sha256:1115827c9cbe10093628e6de1a9be718a9e1c9ead9f71e1657d1b9a206815d09
       name: IMAGE_PRUNER_WEBHOOK
-    - image: registry.redhat.io/openshift-pipelines/pipelines-pipelines-as-code-controller-rhel9@sha256:21f5501f6d8bfa1168b70e4b607697070269b8c78f2f03ea0d0ff4849ec86146
+    - image: registry.redhat.io/openshift-pipelines/pipelines-pipelines-as-code-controller-rhel9@sha256:324b6c4674d948b7cce9e5c92018613c5bae636caf6269b8a05d5c5f440e2e5c
       name: IMAGE_PAC_PAC_CONTROLLER
-    - image: registry.redhat.io/openshift-pipelines/pipelines-pipelines-as-code-webhook-rhel9@sha256:8d8591f402cd44c5a75d9664450083a3ab78cb38e89211a50dbb3bb5d6bef659
+    - image: registry.redhat.io/openshift-pipelines/pipelines-pipelines-as-code-webhook-rhel9@sha256:7155eb01c501aadd32e500f6667212c1fca86a4b413d4f10c1744763d2903821
       name: IMAGE_PAC_PAC_WEBHOOK
-    - image: registry.redhat.io/openshift-pipelines/pipelines-pipelines-as-code-watcher-rhel9@sha256:232796857f02b6ad365440dde1730c68479b99e0b7171b569110e0fcdd6bd3d0
+    - image: registry.redhat.io/openshift-pipelines/pipelines-pipelines-as-code-watcher-rhel9@sha256:4906c958e11af1f004d9710a3e47b3ad28047a2fbbe5b79ce39806282b620607
       name: IMAGE_PAC_PAC_WATCHER
-    - image: registry.redhat.io/openshift-pipelines/pipelines-pipelines-as-code-cli-rhel9@sha256:9e49c27100529ab772519278f185bb3aaf8fd4f2124eae57ea7d0f3037e6f95c
+    - image: registry.redhat.io/openshift-pipelines/pipelines-pipelines-as-code-cli-rhel9@sha256:9029e3120989df5091c49c749e16a529dfd29c5d2bd46850a19b6fcf2ee51dc7
       name: IMAGE_PAC_PAC_CLI
-    - image: registry.redhat.io/openshift-pipelines/pipelines-results-watcher-rhel9@sha256:818575e8bdd5ccd6eae3f5be7faa6a0a1143c31021c82b33b50efcb2ec96af70
+    - image: registry.redhat.io/openshift-pipelines/pipelines-results-watcher-rhel9@sha256:050068ebcaecc011b01c6a72ea2d0158398b96ed4f7aea581cdaf853bdf69ec9
       name: IMAGE_RESULTS_WATCHER
-    - image: registry.redhat.io/openshift-pipelines/pipelines-results-api-rhel9@sha256:06d250c62d3e77fa9b8275c00f742a9b79136dc76b1702478752de3b2168d5bb
+    - image: registry.redhat.io/openshift-pipelines/pipelines-results-api-rhel9@sha256:2837ea083f14418db824de212cbdf25f2077cb90b08b9a4cf05a3e1ef3bccd10
       name: IMAGE_RESULTS_API
-    - image: registry.redhat.io/openshift-pipelines/pipelines-results-retention-policy-agent-rhel9@sha256:1ffec976701ffa95791055ed4b99835d5faced979368358a390574d8413c85ac
+    - image: registry.redhat.io/openshift-pipelines/pipelines-results-retention-policy-agent-rhel9@sha256:a1998b7d79cfbea2841442a0efd01059728c37327e2a0ef25e3103e8c14289b7
       name: IMAGE_RESULTS_RETENTION_POLICY_AGENT
     - image: registry.redhat.io/ubi9/openjdk-17@sha256:7e3b5fc8b042dbb13f06370460ba88320fb0965e149cbf06197d1625316e9d74
       name: IMAGE_ADDONS_PARAM_MAVEN_IMAGE
@@ -1763,5 +1763,5 @@ spec:
       name: IMAGE_PIPELINES_CONSOLE_PLUGIN
     - image: registry.redhat.io/openshift-pipelines/pipelines-console-plugin-pf5-rhel9@sha256:52fcecec62e67a0df47bd885b4ea9e4a12ac11fc5f2edcb515f207fb0106819d
       name: IMAGE_PIPELINES_CONSOLE_PLUGIN_LEGACY
-  replaces: openshift-pipelines-operator-rh.v1.23.4
-  version: 1.23.5
+  replaces: openshift-pipelines-operator-rh.v1.23.5
+  version: 1.23.6
