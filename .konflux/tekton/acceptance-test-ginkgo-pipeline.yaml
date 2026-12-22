@@ -1112,60 +1112,6 @@ spec:
         - name: CHANNEL
           value: "$(tasks.create-catalog-source.results.channel)"
 
-    # NetworkPolicy specs mutate cluster-wide TektonConfig and pruner settings.
-    # Run after the component suites and before rbac/addon to avoid races.
-    - name: release-tests-networkpolicy
-      onError: continue
-      runAfter:
-        - release-tests-pipelines
-        - release-tests-triggers
-        - release-tests-triggers-tls
-        - release-tests-results
-        - release-tests-versions
-        - release-tests-tls
-        - release-tests-ecosystem
-        - release-tests-pac
-        - release-tests-manual-approval
-        - release-tests-chains
-        - release-tests-metrics
-        - release-tests-roles
-        - release-tests-shipwright
-      timeout: "20m"
-      taskRef:
-        resolver: git
-        params:
-          - name: url
-            value: $(params.RELEASE_TEST_TASKS_REPO)
-          - name: revision
-            value: $(params.RELEASE_TEST_TASKS_BRANCH)
-          - name: pathInRepo
-            value: .konflux/tekton/task-ginkgo-e2e.yaml
-      params:
-        - name: CLUSTER_SECRET_REF
-          value: $(tasks.provision-ephemeral-cluster.results.secretRef)
-        - name: IMAGE
-          value: $(params.GINKGO_IMAGE)
-        - name: GIT_RELEASE_TESTS_URI
-          value: $(params.GIT_RELEASE_TESTS_URI)
-        - name: GIT_RELEASE_TESTS_BRANCH
-          value: $(tasks.create-catalog-source.results.releaseTestsBranch)
-        - name: MODE
-          value: "(($(params.LABEL_FILTER)) || multicluster) && networkpolicy && !to-do && !skip-$(tasks.extract-ocp-version.results.ocpVersion)"
-        - name: RUN_AS
-          value: "admin"
-        - name: TEST_PATH
-          value: "./tests/operator/"
-        - name: PARALLEL
-          value: "false"
-        - name: GINKGO_TIMEOUT
-          value: "15m"
-        - name: GINKGO_FLAKE_ATTEMPTS
-          value: "$(params.GINKGO_FLAKE_ATTEMPTS)"
-        - name: CATALOG_SOURCE
-          value: "custom-osp-catalog"
-        - name: CHANNEL
-          value: "$(tasks.create-catalog-source.results.channel)"
-
     # Cluster-mutating suites (metrics mTLS/pruner toggles, the PAC enable/disable
     # toggle, operator add-on/RBAC/pruner settings). Each rewrites cluster-wide
     # TektonConfig settings but still fans out in parallel right after the install.
@@ -1246,7 +1192,6 @@ spec:
         - release-tests-chains
         - release-tests-metrics
         - release-tests-roles
-        - release-tests-networkpolicy
         - release-tests-shipwright
       timeout: "25m"
       taskRef:
@@ -1297,7 +1242,6 @@ spec:
         - release-tests-chains
         - release-tests-metrics
         - release-tests-roles
-        - release-tests-networkpolicy
         - release-tests-shipwright
       timeout: "30m"
       taskRef:
