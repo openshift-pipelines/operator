@@ -8,7 +8,7 @@ metadata:
     certified: 'false'
     console.openshift.io/plugins: '["pipelines-console-plugin"]'
     containerImage: registry.redhat.io/openshift-pipelines/pipelines-rhel9-operator@sha256:fedbddf1cb689410755f6595ecbf20cad8c63614ccc8ce71560250adc02ffaff
-    createdAt: '2026-12-23T05:09:21Z'
+    createdAt: '2026-12-23T08:57:40Z'
     description: Red Hat OpenShift Pipelines is a cloud-native CI/CD solution for building pipelines using Tekton concepts which run natively on OpenShift and Kubernetes.
     features.operators.openshift.io/cnf: 'false'
     features.operators.openshift.io/cni: 'false'
@@ -20,7 +20,7 @@ metadata:
     features.operators.openshift.io/token-auth-aws: 'false'
     features.operators.openshift.io/token-auth-azure: 'false'
     features.operators.openshift.io/token-auth-gcp: 'false'
-    olm.skipRange: '>=1.23.0 <1.24.5'
+    olm.skipRange: '>=1.23.0 <1.24.6'
     operators.openshift.io/infrastructure-features: '["disconnected","proxy-aware"]'
     operators.operatorframework.io/builder: operator-sdk-v1.37.0
     operators.operatorframework.io/internal-objects: '["tektoninstallersets.operator.tekton.dev", "tektonconfigs.operator.tekton.dev","tektonpipelines.operator.tekton.dev","tektontriggers.operator.tekton.dev","tektonaddons.operator.tekton.dev", "tektonresults.operator.tekton.dev", "tektonchains.operator.tekton.dev", "openshiftpipelinesascodes.operator.tekton.dev", "manualapprovalgates.operator.tekton.dev","tektonpruners.operator.tekton.dev","tektonschedulers.operator.tekton.dev","tektonmulticlusterproxyaaes.operator.tekton.dev","syncerservices.operator.tekton.dev","tektondashboards.operator.tekton.dev"]'
@@ -33,7 +33,7 @@ metadata:
     operatorframework.io/arch.arm64: supported
     operatorframework.io/arch.ppc64le: supported
     operatorframework.io/arch.s390x: supported
-  name: openshift-pipelines-operator-rh.v1.24.5
+  name: openshift-pipelines-operator-rh.v1.24.6
   namespace: placeholder
 spec:
   apiservicedefinitions: {}
@@ -1279,8 +1279,8 @@ spec:
           serviceAccountName: openshift-pipelines-operator
       deployments:
         - label:
-            operator.tekton.dev/release: "devel"
-            version: devel
+            operator.tekton.dev/release: "v0.81.5"
+            version: v0.81.5
           name: openshift-pipelines-operator
           spec:
             replicas: 1
@@ -1322,7 +1322,7 @@ spec:
                       - name: METRICS_DOMAIN
                         value: tekton.dev/operator
                       - name: VERSION
-                        value: 1.24.5
+                        value: 1.24.6
                       - name: AUTOINSTALL_COMPONENTS
                         valueFrom:
                           configMapKeyRef:
@@ -1494,7 +1494,7 @@ spec:
                       - name: PROFILING_PORT
                         value: '9009'
                       - name: VERSION
-                        value: 1.24.5
+                        value: 1.24.6
                       - name: METRICS_DOMAIN
                         value: tekton.dev/operator
                       - name: CONFIG_LEADERELECTION_NAME
@@ -1517,8 +1517,8 @@ spec:
                     type: RuntimeDefault
                 serviceAccountName: openshift-pipelines-operator
         - label:
-            operator.tekton.dev/release: "devel"
-            version: devel
+            operator.tekton.dev/release: "v0.81.5"
+            version: v0.81.5
           name: tekton-operator-webhook
           spec:
             replicas: 1
@@ -1737,5 +1737,5 @@ spec:
       name: IMAGE_PIPELINES_CONSOLE_PLUGIN
     - image: registry.redhat.io/openshift-pipelines/pipelines-console-plugin-pf5-rhel9@sha256:cec4d72f872295c4991502092cd1805a662b2fcfd009021a4e1d1350eaea252f
       name: IMAGE_PIPELINES_CONSOLE_PLUGIN_LEGACY
-  replaces: openshift-pipelines-operator-rh.v1.24.4
-  version: 1.24.5
+  replaces: openshift-pipelines-operator-rh.v1.24.5
+  version: 1.24.6
