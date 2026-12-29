@@ -158,7 +158,7 @@ spec:
       serviceAccountName: shipwright-build-controller
       containers:
         - name: shipwright-build
-          image: ghcr.io/shipwright-io/build/shipwright-build-controller:v0.22.1@sha256:e6eb9173d54c2be56c51376095710e25520e55e874df90d187ee9a71d6715dc7
+          image: ghcr.io/shipwright-io/build/shipwright-build-controller:v0.22.2@sha256:b326a565c4d71600cf825676f4591df5f26cc18b8aa6e5d2e22e42baf9999718
           env:
             - name: WATCH_NAMESPACE
               valueFrom:
@@ -175,15 +175,15 @@ spec:
             - name: CONTROLLER_NAME
               value: "shipwright-build"
             - name: GIT_CONTAINER_IMAGE
-              value: ghcr.io/shipwright-io/build/git:v0.22.1@sha256:ec0212d354d92f705ef6a75750f08dc08031111b3fbe76c66504dfaa12e3c536
+              value: ghcr.io/shipwright-io/build/git:v0.22.2@sha256:c85d36e940d9950f97cf415056dabad27356b7bce0b370064399056685fe15ea
             - name: GIT_ENABLE_REWRITE_RULE
               value: "false"
             - name: IMAGE_PROCESSING_CONTAINER_IMAGE
-              value: ghcr.io/shipwright-io/build/image-processing:v0.22.1@sha256:a42fd290a2a9f89ff2c6021ea50265a41b4d4b57a4fd74adb8c03b31b22f34f9
+              value: ghcr.io/shipwright-io/build/image-processing:v0.22.2@sha256:8f2f9813f74c3b4165a07f1663d9c7e533041c7f381c112b0d3831975005a22b
             - name: BUNDLE_CONTAINER_IMAGE
-              value: ghcr.io/shipwright-io/build/bundle:v0.22.1@sha256:f254a17156c7fd0a07acef225715642aeb03a149b5d2179d02c04b6fd347bb9b
+              value: ghcr.io/shipwright-io/build/bundle:v0.22.2@sha256:feaf65378904b932fe8a13bb230822ebde240f126b88e193bb08c74bc3a4a3a1
             - name: WAITER_CONTAINER_IMAGE
-              value: ghcr.io/shipwright-io/build/waiter:v0.22.1@sha256:0f9daf27b4ec587bc0155bc1fd12b35fc6dfd99d0845a3ac67cfc881b26f2724
+              value: ghcr.io/shipwright-io/build/waiter:v0.22.2@sha256:ce05024b872522ff312f728297c94d3c813f6ddca5f8a635cbff3af6502e4e03
           ports:
             - containerPort: 8383
               name: metrics-port
@@ -240,7 +240,7 @@ spec:
       serviceAccountName: shipwright-build-webhook
       containers:
         - name: shipwright-build-webhook
-          image: ghcr.io/shipwright-io/build/shipwright-build-webhook:v0.22.1@sha256:4ff7b7eb7fe380131d329bf260740dfb76cde1cb846951145ae0fbc0ecbeb367
+          image: ghcr.io/shipwright-io/build/shipwright-build-webhook:v0.22.2@sha256:ed990091ca402a3a8740eaf8eea0b133b4d5da8df15c8df587b0415835c4904f
           volumeMounts:
             - name: webhook-certs
               mountPath: /etc/webhook/certs
@@ -34929,4 +34929,4 @@ metadata:
     app.kubernetes.io/instance: default
     app.kubernetes.io/part-of: shipwright
 data:
-  version: "v0.22.1"
+  version: "v0.22.2"
