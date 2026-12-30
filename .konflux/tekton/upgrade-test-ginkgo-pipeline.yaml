@@ -879,7 +879,12 @@ spec:
     # process can delete those fixtures while another spec still needs them, so this
     # suite runs serial (PARALLEL=false) with a timeout sized for one process
     # (matches the acceptance pipeline).
-    - name: release-tests-pipelines
+    #
+    # The PiP (Pipelines-in-Pipelines) specs are tagged "admin": they patch the
+    # cluster-scoped TektonConfig CR (enabling alpha fields/inline specs) in
+    # BeforeAll, which a non-admin self-provisioner user cannot do. They are
+    # excluded here and run as admin in release-tests-pipelines-admin.
+    - name: release-tests-pipelines-non-admin
       onError: continue
       runAfter:
         - update-pipelines-operator
@@ -906,7 +911,7 @@ spec:
         - name: GIT_RELEASE_TESTS_BRANCH
           value: $(tasks.derive-channels.results.releaseTestsBranch)
         - name: MODE
-          value: "($(params.LABEL_FILTER)) && !to-do && !skip-$(tasks.extract-ocp-version.results.ocpVersion)"
+          value: "($(params.LABEL_FILTER)) && !admin && !to-do && !skip-$(tasks.extract-ocp-version.results.ocpVersion)"
         - name: RUN_AS
           value: "non-admin"
         - name: TEST_PATH
@@ -917,6 +922,53 @@ spec:
           value: "$(params.GINKGO_PROCS)"
         - name: GINKGO_TIMEOUT
           value: "45m"
+        - name: GINKGO_FLAKE_ATTEMPTS
+          value: "$(params.GINKGO_FLAKE_ATTEMPTS)"
+        - name: CATALOG_SOURCE
+          value: "custom-osp-catalog"
+        - name: CHANNEL
+          value: "$(tasks.create-catalog-source.results.channel)"
+
+    # Admin half of the pipelines split: the PiP (Pipelines-in-Pipelines) specs
+    # patch the cluster-scoped TektonConfig CR and need admin-level access, so
+    # they run as admin using the provisioned cluster-admin credentials.
+    - name: release-tests-pipelines-admin
+      onError: continue
+      runAfter:
+        - update-pipelines-operator
+      timeout: "30m"
+      taskRef:
+        resolver: git
+        params:
+          - name: url
+            value: $(params.RELEASE_TEST_TASKS_REPO)
+          - name: revision
+            value: $(params.RELEASE_TEST_TASKS_BRANCH)
+          - name: pathInRepo
+            value: .konflux/tekton/task-ginkgo-e2e.yaml
+      params:
+        - name: WAIT_FOR_UPGRADED_CLI
+          value: "true"
+        - name: CLUSTER_SECRET_REF
+          value: $(tasks.provision-ephemeral-cluster.results.secretRef)
+        - name: IMAGE
+          value: $(params.GINKGO_IMAGE)
+        - name: GIT_RELEASE_TESTS_URI
+          value: $(params.GIT_RELEASE_TESTS_URI)
+        - name: GIT_RELEASE_TESTS_BRANCH
+          value: $(tasks.derive-channels.results.releaseTestsBranch)
+        - name: MODE
+          value: "($(params.LABEL_FILTER)) && admin && !to-do && !skip-$(tasks.extract-ocp-version.results.ocpVersion)"
+        - name: RUN_AS
+          value: "admin"
+        - name: TEST_PATH
+          value: "./tests/pipelines/"
+        - name: PARALLEL
+          value: "false"
+        - name: GINKGO_PROCS
+          value: "$(params.GINKGO_PROCS)"
+        - name: GINKGO_TIMEOUT
+          value: "20m"
         - name: GINKGO_FLAKE_ATTEMPTS
           value: "$(params.GINKGO_FLAKE_ATTEMPTS)"
         - name: CATALOG_SOURCE
@@ -1391,7 +1443,8 @@ spec:
       onError: continue
       runAfter:
         - release-tests-post-upgrade
-        - release-tests-pipelines
+        - release-tests-pipelines-non-admin
+        - release-tests-pipelines-admin
         - release-tests-triggers
         - release-tests-triggers-tls
         - release-tests-results
@@ -1442,7 +1495,8 @@ spec:
       onError: continue
       runAfter:
         - release-tests-post-upgrade
-        - release-tests-pipelines
+        - release-tests-pipelines-non-admin
+        - release-tests-pipelines-admin
         - release-tests-triggers
         - release-tests-triggers-tls
         - release-tests-results
